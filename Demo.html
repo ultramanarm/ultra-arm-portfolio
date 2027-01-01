@@ -1,0 +1,2288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; media-src blob:; form-action 'none'">
+<title>Ultra Arm · Private demo</title>
+<style>
+:root{color-scheme:dark;--bg:#101314;--card:#1b1f20;--line:#33393a;--ink:#f3f6f5;--muted:#a8b2b5;--lime:#d2ff55;--blue:#94dbff;--red:#ffa89d}
+*{box-sizing:border-box}
+body{margin:0;overflow-wrap:anywhere;background:#090c0d;color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:620px;margin:auto;min-height:100dvh;background:var(--bg);padding:0 20px calc(116px + env(safe-area-inset-bottom))}
+header,.row,.spread,.pair,nav,.metrics{display:flex;align-items:center;gap:10px}
+header,.spread{justify-content:space-between}
+header{padding:21px 0 17px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.word{font-weight:950;font-size:17px;letter-spacing:-.6px;font-style:italic}
+.mark{width:38px;vertical-align:middle;margin-right:7px}
+.tag,small,.meta,nav button{font-size:11px;font-weight:750;letter-spacing:1.2px;text-transform:uppercase}
+.muted,small,footer,label,.meta{color:var(--muted)} .lime,b.price{color:var(--lime)} .sky{color:var(--blue)}
+h1,h2,h3,p{margin:0} h1{font-size:clamp(33px,7vw,46px);line-height:1.04;letter-spacing:-1.6px;font-weight:850;margin:7px 0 20px}
+h2{font-size:21px;line-height:1.15;letter-spacing:-.55px;margin:17px 0 8px} h3{font-size:17px;letter-spacing:-.25px}
+p{color:#bfcbcd;margin:6px 0 5px;font-size:15px}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(125deg,#242d27,#152017 95%);border:1px solid #364435;border-radius:21px;padding:23px 19px;margin-bottom:19px}
+.hero h1{font-size:clamp(38px,10vw,58px);font-weight:950;text-transform:uppercase;font-style:italic;letter-spacing:-2px;line-height:.96;margin:13px 0}
+.hero svg{position:absolute;z-index:-1;right:-12%;bottom:0;height:100%;width:67%;opacity:.23}
+.hero p{max-width:29ch;color:#e0e8dd;margin-bottom:18px}
+.card{background:var(--card);padding:16px;border:1px solid #2b3132;border-radius:17px;margin:12px 0}
+.card h2:first-child{margin-top:0}
+.pair>*{flex:1;min-width:0} .row>*{min-width:0} .spread>*{min-width:0}
+.metrics{justify-content:space-between;margin:15px 0 7px}.metrics>div{flex:1}
+strong{font-size:24px;letter-spacing:-.75px;line-height:1.2;font-variant-numeric:tabular-nums}
+strong small{display:block;font-weight:550;letter-spacing:.7px;margin-top:4px}
+.rule{padding:12px 0;border-bottom:1px solid var(--line)}.rule:last-child{border:0;padding-bottom:0}.rule:first-child{padding-top:0}
+button,input,textarea,select{font:inherit;border-radius:12px;min-height:45px;max-width:100%;border:1px solid var(--line);color:var(--ink);background:#252b2d;padding:10px 12px}
+button{display:inline-flex;justify-content:center;align-items:center;cursor:pointer;font-size:14px;font-weight:700;gap:7px;line-height:1.2;touch-action:manipulation}
+button:active{transform:scale(.98)} button:hover{border-color:var(--lime)}
+button:disabled{opacity:.5;cursor:default}
+.primary{background:var(--lime);color:#151a0b;border-color:transparent}
+.wide{width:100%;margin-top:12px} .plain{color:var(--muted);padding:7px;background:transparent;border-color:transparent}
+.danger{color:var(--red)} .compact{padding:8px 12px;font-size:13px;min-height:39px}
+input,select,textarea{display:block;width:100%;background:#101415;padding:9px 10px;margin-top:5px;font-weight:500;font-size:16px}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0}
+.valuegrid{display:grid;gap:8px;grid-template-columns:1.24fr 1fr 1fr 1fr}
+.valuegrid input,.valuegrid select{padding:7px} .valuegrid label{margin:7px 0}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:620px;border-top:1px solid var(--line);padding:8px 9px calc(8px + env(safe-area-inset-bottom));background:#171b1dfa;gap:0;z-index:9}
+nav button{flex:1;display:flex;flex-direction:column;border:0;background:transparent;color:#a3afb1;padding:7px 2px;letter-spacing:.25px;font-size:10px}
+nav button.on{color:var(--lime);background:#262e20}
+nav svg{width:21px;height:21px}
+#toast{pointer-events:none;position:fixed;bottom:calc(91px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(90vw,570px);padding:12px 15px;border:1px solid var(--lime);border-radius:14px;background:#253121;color:white;font-weight:650;z-index:10;box-shadow:0 8px 20px #0006}
+#toast.bad{border-color:var(--red);background:#422722}
+footer{font-size:12px;margin:20px 0;text-align:center}
+p,h2,h3,b,small{overflow-wrap:anywhere} .price{white-space:nowrap}
+.pill{border-radius:40px;background:#2a3325;color:var(--lime);padding:6px 10px;font-size:12px;font-weight:700}
+#rest{font-variant-numeric:tabular-nums}
+.sticky{position:sticky;top:0;padding:9px 0;background:var(--bg);z-index:2}
+@media(max-width:374px){main{padding-left:12px;padding-right:12px}.card{padding:12px}.valuegrid{gap:5px}button{padding:9px}.hero{padding:17px 14px}.word{font-size:15px}}
+@media(min-width:680px){main{padding-left:32px;padding-right:32px}body{background:radial-gradient(ellipse at top,#192024,#090c0d 75%)}}
+.session-summary{margin:-7px 0 13px;font-size:14px}
+.moving{padding:10px 0 14px;color:var(--lime);font-size:14px}
+.calendar{padding:10px;border-radius:18px;background:#181d1e;border:1px solid #303638;font-variant-numeric:tabular-nums}
+.cal-bar,.cal-key{display:flex;align-items:center;gap:5px}
+.cal-bar h2{margin:0 auto 0 3px;font-size:clamp(16px,4.6vw,20px)}
+.cal-bar button{min-width:37px;min-height:39px;padding:3px 7px;border-radius:10px;font-size:23px;font-weight:500}
+.cal-bar button:first-of-type{font-size:13px;color:var(--lime);font-weight:700}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:12px 0}
+.cal-grid>span{text-align:center;color:var(--muted);font-size:11px;font-weight:650;padding-bottom:3px}
+.cal-day{position:relative;flex-direction:column;min-width:0;min-height:47px;gap:3px;padding:4px 0;border-radius:10px;border:1px solid transparent;background:#24292a;color:#d1dada}
+.cal-day b{font-size:14px;line-height:1}.cal-day em{font:650 11px/1.1 -apple-system,BlinkMacSystemFont,Arial,sans-serif;color:var(--ink-level,#a7b0b2)}
+.plentiful{--ink-level:#87e7ab;--tone:#1d392c}.limited{--ink-level:#ffce74;--tone:#3c3020}.full{--ink-level:#ffa69d;--tone:#442b2b}
+.cal-day:is(.plentiful,.limited,.full){background:var(--tone)}
+.cal-day.past{background:transparent;color:var(--muted)}
+.cal-day[aria-current]{color:var(--lime);text-decoration:underline;text-underline-offset:2px}
+.cal-day[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--lime);color:white}
+.cal-day.reserved::after{content:'';position:absolute;width:5px;height:5px;border-radius:50%;top:5px;right:5px;background:var(--blue)}
+.calendar button:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.cal-key{justify-content:space-between;font-size:12px;color:var(--muted);flex-wrap:wrap;padding:0 2px}
+.cal-key span::before{content:'';display:inline-block;width:7px;height:7px;margin:0 4px 1px 0;background:var(--ink-level);border-radius:50%}
+.time-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,98px),1fr));gap:8px}
+.slot{position:relative;flex-direction:column;min-height:70px;min-width:44px;gap:4px;padding:10px 4px;border-radius:14px;background:#202627;border-color:#353d3f;scroll-margin-bottom:108px}
+.slot b{font-size:18px;line-height:1.2;letter-spacing:-.35px;font-variant-numeric:tabular-nums}
+.slot span{font-size:13px;font-weight:650}
+.slot.open{background:#182c24;border-color:#2b4939}.slot.open span{color:#86e6ab}
+.slot.booked{background:#202324;color:#b7bfc1}.slot.mine,.slot.new-time{background:#252f1d;border-color:#536938}
+.slot.mine span,.slot.new-time{color:var(--lime)}.slot.new-time{border-style:dashed}
+.slot[aria-pressed=true]{box-shadow:inset 0 0 0 1px white;border-color:white;border-style:solid}
+.slot[aria-pressed=true]::after{content:"";position:absolute;top:7px;right:7px;width:6px;height:6px;border-radius:50%;background:white}
+.slot:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#slot-action{scroll-margin-bottom:calc(110px + env(safe-area-inset-bottom))}
+#slot-action input[type=time]{min-width:0;appearance:none}
+@media(max-width:374px){.calendar{padding:7px}.cal-grid{gap:3px}.cal-key{font-size:11px}.cal-day{border-radius:8px}.cal-bar{gap:3px}}
+.spread h1,.program-name{margin:4px 0}
+.choice,.targets{margin:10px 0;padding:14px;border-radius:16px;background:var(--card);border:1px solid #303738}
+.choice p{font-size:13px;margin:4px 0 0}
+.choice button{flex-shrink:0}
+.choice.current,.chosen{border-color:#789040}
+.choice.current{background:#20281d}
+.choice .targets{padding:0;background:transparent;border:0;margin:10px 0 4px}
+.targets .spread{margin-bottom:3px}
+.lift{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:14px;padding:8px 0;flex-wrap:wrap}
+.lift>div:last-child{color:#d9e4e6;font-variant-numeric:tabular-nums}
+details summary{font-size:14px;color:var(--lime);cursor:pointer;padding:12px 0 2px}
+.week-panel{margin:16px 0 8px;border-block:1px solid var(--line);padding-block:8px}
+.week-panel .cal-bar button{min-width:44px;min-height:44px;background:transparent;border-color:transparent}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:4px -6px 0}
+.week button{padding:0;min-width:0;color:#e0e7e7;background:none;border:0}
+.week .train-day{flex-direction:column;gap:2px;min-height:72px}
+.train-day small{letter-spacing:0}
+.train-day b{display:grid;place-items:center;font-variant-numeric:tabular-nums;font-size:16px;width:34px;height:34px;border-radius:50%}
+.train-day[aria-current] b{box-shadow:inset 0 0 0 1px #8caa4c;color:var(--lime)}
+.train-day[aria-pressed=true] b,.choose-days button[aria-pressed=true],.toggle button[aria-pressed=true]{color:var(--bg);background:var(--lime);box-shadow:none}
+.train-day i{height:12px;display:grid;place-items:center}
+.train-day i::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--blue)}
+.train-day.completed i::before{content:'✓';line-height:1;font-size:11px;font-style:normal;color:var(--lime);width:auto;height:auto;background:none}
+.train-day.before i::before{visibility:hidden}
+.train-day.rest i::before{background:#849095;width:7px;height:2px;border-radius:1px}
+.train-day.upcoming i::before{background:none;box-shadow:inset 0 0 0 1px var(--blue)}
+.toggle{margin-block:15px;align-items:stretch}
+.week.choose-days{gap:3px;margin:12px -4px}
+.choice-buttons{display:flex;flex-wrap:wrap;justify-content:end;align-items:center;gap:4px;max-width:47%}
+.choose-days button{background:var(--card);flex-direction:column;gap:6px;min-height:54px}
+.choose-days button::after{content:'';width:9px;height:2px;border-radius:1px;background:currentColor;opacity:.65}
+.choose-days button.planned::after{width:7px;height:7px;border-radius:50%;opacity:1}
+.choose-days button.planned[aria-pressed=false]{color:var(--lime)}
+.copies{margin:8px 0}
+.copies summary{padding-block:10px;font-weight:650}
+.copies>div{display:flex;flex-wrap:wrap;gap:8px}
+.copies button{white-space:normal;overflow-wrap:anywhere}
+.week button:focus-visible,.toggle button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+@media(max-width:374px){.week-panel .cal-bar h2{font-size:15px}.lift{font-size:13px}.sticky{gap:4px}.sticky .compact,.sticky .pill{padding:7px}}
+.food-open{display:flex;flex-direction:column;height:100dvh;min-height:470px;padding-bottom:0}
+.food-open header{flex:none;padding-block:7px;margin:0 0 6px}
+.food-open nav{position:static;transform:none;flex:none;max-width:none;padding-inline:0}
+.food-open footer{display:none}
+.wonton{display:flex;flex:1 1 auto;flex-direction:column;min-height:0}
+.chat-title{margin:4px 0 12px}
+.chat-title h1{font-size:27px;letter-spacing:-.8px;margin:0 0 3px}
+.chat-title span,.diary time,.chat-day{font-size:12px;color:var(--muted)}
+.chat-title button{color:var(--lime);border-color:transparent;background:transparent;padding-inline:6px}
+.food-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;font-variant-numeric:tabular-nums}
+.food-metrics small{font-size:10px;letter-spacing:.7px}
+.food-metrics>div{font-size:14px;color:var(--muted)}
+.food-metrics b{font-size:19px;color:var(--ink)}
+.food-metrics progress{display:block;width:100%;height:4px;appearance:none;border:0;background:var(--line);border-radius:6px;overflow:hidden;--bar:var(--lime)}
+.food-metrics>div:last-child progress{--bar:var(--blue)}
+.food-metrics progress::-webkit-progress-bar{background:var(--line)}
+.food-metrics progress::-webkit-progress-value{background:var(--bar)}
+.food-metrics progress::-moz-progress-bar{background:var(--bar)}
+.transcript{flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-width:thin;padding:8px 3px;margin:10px -3px 2px}
+.chat-day{text-align:center;padding:3px 0 6px}
+.bubble{margin:5px 0 10px;white-space:pre-wrap;max-width:88%;width:fit-content;padding:11px 14px;color:var(--ink);background:var(--card);border-radius:18px 18px 18px 4px}
+.bubble.mine{margin-left:auto;border-radius:18px 18px 4px 18px;background:#324125;color:#efffd4}
+.proposal{background:var(--card);border:1px solid #414c32;border-radius:16px;padding:12px 14px;margin-top:10px}
+.proposal small{color:var(--lime);font-size:10px}
+.proposal label{margin:5px 0}
+.proposal input{margin-top:3px}
+.proposal .row{margin-top:7px}
+.proposal .primary{flex:1}
+.composer{display:flex;align-items:flex-end;gap:7px;padding:10px 0 13px;border-top:1px solid var(--line)}
+.composer textarea{margin:0;resize:none;flex:1;min-width:0;field-sizing:content;max-height:94px;padding-inline:11px;background:var(--card);border-radius:18px}
+.composer button{border-radius:15px;padding-inline:11px}
+.composer .plain{padding-inline:2px;color:var(--lime)}
+.sr-only{position:absolute;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap;overflow:hidden}
+.diary h3{margin-block:3px}
+.diary p{font-size:14px}
+@media(max-height:720px){.food-open header{padding-block:2px;margin-bottom:3px}.chat-title{margin:4px 0 5px}.chat-title h1{font-size:22px}.food-metrics b{font-size:17px}.composer{padding-block:7px}.bubble{padding-block:9px}.proposal{padding:9px 11px}}
+.example-targets{font-size:11px;color:var(--muted);margin:5px 0 -4px}
+.local-media{display:block;object-fit:contain;border-radius:12px;max-height:200px;max-width:100%;margin-bottom:5px}
+.attachment{font-size:12px;color:var(--muted);padding-block:6px}
+.attachment .local-media{width:90px;height:68px;margin:0;background:#080a0b}
+.attachment video.local-media{width:min(36%,145px)}
+.attachment button{margin-left:auto}
+.composer input[hidden]{display:none}
+.composer .attach{min-width:44px;font-size:25px;border-radius:50%;background:var(--card)}
+.chat-title .row{gap:3px}
+.chat-title .plain{color:var(--muted)}
+.bubble .local-media{width:210px;height:148px}
+.draft-links{margin:5px 0 8px;padding-top:6px;border-top:1px solid var(--line)}
+.draft-links .spread{font-size:13px;color:var(--muted)}
+.draft-links b{color:var(--ink)}
+.draft-links button{color:var(--lime);flex:none}
+.diary{font-variant-numeric:tabular-nums;margin:0 -6px 2px;padding:0 6px 8px}
+.diary button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.week-tools{display:flex;align-items:center;margin-right:-6px}
+.week-tools h2{font-size:clamp(18px,5vw,22px);margin:0 auto 0 0}
+.week-tools button{color:var(--lime);background:transparent;border:0;min-width:44px;padding:0;flex:none}
+.week-tools button:not([data-param="0"]){font-size:25px;font-weight:450}
+.food-dates{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:3px -6px 9px}
+.food-dates button{flex-direction:column;background:transparent;border:none;gap:4px;padding:3px 0;min-width:0}
+.food-dates span{color:var(--muted);font-size:12px;font-weight:550}
+.food-dates b{display:grid;place-items:center;font-weight:600;font-size:19px;width:36px;height:36px;border-radius:50%}
+.food-dates [aria-current] b{color:var(--lime);box-shadow:inset 0 0 0 1px var(--lime)}
+.food-dates [aria-pressed=true] b{color:var(--bg);background:var(--lime);box-shadow:none}
+.food-dates i{width:5px;height:5px;border-radius:50%}
+.food-dates .logged{background:var(--lime)}
+.food-summary{display:flex;justify-content:flex-start;width:100%;padding:9px 0;border:0;border-block:1px solid var(--line);border-radius:0;background:transparent;font-size:13px;gap:8px}
+.food-summary b{text-align:left;white-space:nowrap;font-weight:600}
+.food-summary span{margin-left:auto;text-align:right;color:var(--muted);font-weight:500}
+.food-summary::after{content:'';width:6px;height:6px;flex:none;border-right:2px solid var(--lime);border-bottom:2px solid var(--lime);transform:rotate(45deg);margin:0 4px 3px 0}
+.food-summary[aria-expanded=true]::after{transform:rotate(-135deg);margin-block:4px 0}
+.diary-summary{padding:12px 0;margin:4px 0;border-bottom:1px solid var(--line)}
+.diary-summary h2{font-size:20px;margin:2px 0 5px}
+.diary-summary p{color:var(--ink);font-weight:600;margin:0}
+.day-row,.meal-row{width:100%;display:grid;align-items:center;justify-content:stretch;gap:6px;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:9px 2px;min-height:48px}
+.day-row{grid-template-columns:minmax(100px,1.6fr) minmax(0,1fr) minmax(0,1.2fr) 16px;text-align:right}
+.day-row span:first-child,.meal-row{text-align:left}
+.day-row.empty,.day-columns{color:var(--muted)}
+.day-row[aria-current] span:first-child,.diary-back{color:var(--lime)}
+.day-row b{display:inline-block;min-width:47px}
+.day-row span:first-child{font-weight:500}
+.day-columns{font-size:12px;min-height:28px;padding-block:5px}
+.day-row:not(.day-columns)::after,.meal-row::after{content:'›';font-size:18px;color:var(--muted)}
+.meal-row{grid-template-columns:auto minmax(0,1fr) 16px;padding-block:13px}
+.meal-row b,.meal-row span span{display:block;overflow-wrap:anywhere}
+.meal-row span span,.meal-source span{font-weight:500;color:var(--muted);font-size:13px}
+.meal-row time{margin-right:5px}
+.diary .diary-back{padding-inline:2px}
+.diary .edit-meal{color:var(--lime);width:100%}
+.diary h3{margin:18px 0 6px;font-size:15px}
+.diary ul{font-size:14px;padding-left:20px;margin:6px 0}
+.meal-source{padding:8px 0;border-bottom:1px solid var(--line)}
+.meal-source p{color:var(--ink);white-space:pre-wrap}
+.meal-source .local-media{margin-top:7px}
+.empty-diary,.hold-edit{padding:10px 0}
+@media(max-height:720px){.diary-summary{padding-block:9px}.day-row:not(.day-columns){min-height:44px;padding-block:7px}}
+</style>
+</head>
+<body><main id="app"></main><div id="toast" role="status" hidden></div>
+<script>// Ultra Arm demo. Same in-memory model for JavaScriptCore, an offline browser and Node.
+// The role switch is a test harness, never an authentication or data privacy boundary.
+var UA = (function () {
+  "use strict";
+  const hour = 3600000;
+  const day = 24 * hour;
+  const coach = "demo-coach";
+  const ownID = "a";
+  const products = {
+    join: { amount: 101, credits: 1 },
+    renew: { amount: 202, credits: 2 },
+    extra: { amount: 51, credits: 1 }
+  };
+  const clone = value => JSON.parse(JSON.stringify(value));
+  const iso = ms => new Date(ms).toISOString();
+  function check(ok, message) { if (!ok) throw new Error(message); }
+  function str(value, label, max, optional = false) {
+    if (optional && value == null) return "";
+    check(typeof value === "string" && (optional || value.trim()) && value.trim().length <= max,
+      "Enter " + label + " up to " + max + " characters.");
+    return value.trim();
+  }
+  function number(n, label, min, max, integer = false) {
+    check(Number.isFinite(n) && n >= min && n <= max && (!integer || Number.isInteger(n)),
+      "Enter " + (integer ? "a whole number for " : "") + label + " from " + min + " to " + max + ".");
+    return n;
+  }
+  function sets(rows) {
+    check(Array.isArray(rows) && rows.length > 0 && rows.length <= 200, "Include 1 to 200 sets.");
+    return rows.map(row => {
+      check(row && ["Left","Right","Both"].includes(row.side), "Choose Left, Right or Both.");
+      check(Number.isInteger(row.rpe * 2), "Use half or whole steps for RPE.");
+      return {name: str(row.name, "an exercise", 100), side: row.side,
+        kg: number(row.kg, "kg", 0, 1000), reps: number(row.reps, "reps", 1, 999, true),
+        rpe: number(row.rpe, "RPE", 1, 10)};
+    });
+  }
+  function best(logs, name, side) {
+    let kg = 0;
+    const key = name.trim().toLowerCase();
+    for (const log of logs) for (const row of log.sets) {
+      if (row.side === side && row.name.trim().toLowerCase() === key) kg = Math.max(kg, row.kg);
+    }
+    return kg;
+  }
+  // Preserve the Singapore time of day. Clamp month-end to the last valid day.
+  function nextMonth(ms) {
+    const d = new Date(ms + 8 * hour);
+    const date = d.getUTCDate();
+    d.setUTCMonth(d.getUTCMonth() + 2, 0);
+    d.setUTCDate(Math.min(date, d.getUTCDate()));
+    return iso(d.getTime() - 8 * hour);
+  }
+  function start(value) {
+    check(typeof value === "string" && /^\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d(\.\d+)?)?(Z|[+-]\d\d:\d\d)?$/.test(value),
+      "Choose a session date and time.");
+    const date = value.slice(0, 10);
+    const calendar = Date.parse(date + "T00:00:00Z");
+    check(Number.isFinite(calendar) && iso(calendar).startsWith(date) && Number(value.slice(11,13)) < 24,
+      "Choose a valid date and time.");
+    const ms = Date.parse(/(Z|[+-]\d\d:\d\d)$/.test(value) ? value : value + "+08:00");
+    check(Number.isFinite(ms), "Choose a valid date and time.");
+    return ms;
+  }
+
+  function create() {
+    const now = Date.now();
+    const tomorrow = (Math.floor((now + 8 * hour) / day) + 1) * day - 8 * hour;
+    const slots = [10, 14, 18, 34, 42, 58, 66, 106, 114].map((offset, i) => ({
+      id: "s" + (i + 1), date: iso(tomorrow + offset * hour), client: "", note: ""
+    }));
+    function client(id, name, lift, weight) {
+      const moves = ["Left","Right"].map((side,i) => ({name:lift, side, kg:weight+i, reps:8, rpe:7}));
+      moves.push({name:"Cable row", side:"Both", kg:32, reps:10, rpe:8});
+      return {id, name, coach, goal:"", plan:{title:"Table strength · A", moves},
+        logs:[3, 8].map((days,i) => ({date:iso(now - days * day), note:"Controlled tempo",
+          sets:moves.map(row => Object.assign({}, row, {kg:row.kg - 1 - i}))})),
+        credits:0, months:0, until:"", payments:[], meals:[], target:{kcal:2200, protein:135}};
+    }
+    const a = client(ownID, "Taylor Example", "Belt pronation", 12);
+    const b = client("b", "Morgan Example", "Cable cupping", 16);
+    b.goal = "Build wrist control";
+    b.months = 2;
+    b.until = nextMonth(now - 2 * day);
+    b.credits = 1;
+    b.payments = [
+      {date:iso(now - 2 * day), product:"renew", amount:202, success:true, id:"sample-2"},
+      {date:iso(now - 33 * day), product:"join", amount:101, success:true, id:"sample-1"}
+    ];
+    slots[1].client = b.id;
+    slots[1].note = "Review table setup";
+    return {role:"guest", selected:ownID, clients:[a,b], slots, audit:[]};
+  }
+
+  // Programs use Singapore civil days. Only workout timestamps are instants.
+  // Arithmetic on UTC-midnight representations keeps week boundaries independent
+  // of the device's locale, first-weekday preference and daylight saving time.
+  const sgtDay = ms => iso(ms + 8 * hour).slice(0, 10);
+  function dayStamp(key) {
+    check(typeof key === "string" && /^\d{4}-\d{2}-\d{2}$/.test(key), "Choose a valid workout date.");
+    const ms = Date.parse(key + "T00:00:00Z");
+    check(Number.isFinite(ms) && iso(ms).startsWith(key), "Choose a valid workout date.");
+    return ms;
+  }
+  const weekday = key => (new Date(dayStamp(key)).getUTCDay() + 6) % 7;
+  const weekdayNames = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
+  function targets(p) {
+    return {moves:sets(p.moves), rest:number(p.rest, "rest (seconds)", 0, 3600, true),
+      note:str(p.note, "a note", 500, true)};
+  }
+
+  // v0.5 weekly routines have a single prescription shared by all their days.
+  function prescription(p, key) {
+    if (!p.workouts) return p;
+    const n = weekday(key);
+    const workout = p.workouts.find(w => w.weekday === n);
+    check(workout, "Choose a scheduled workout.");
+    return workout;
+  }
+
+  // Whitelist fields. Client input never chooses the owner, identity, activation
+  // date, schedule text or source of a template.
+  function template(p, source, id) {
+    check(p && (p.kind === "weekly" || p.kind === "normal"), "Choose Normal or Weekly.");
+    const weekly = p.kind === "weekly";
+    const days = p.weekdays === undefined && !weekly ? [] : p.weekdays;
+    check(Array.isArray(days) && (weekly ? days.length > 0 : days.length === 0) &&
+      days.length <= 7 && new Set(days).size === days.length &&
+      days.every(n => Number.isInteger(n) && n >= 0 && n < 7), "Check your workout weekdays.");
+    const weekdays = days.slice().sort((a,b) => a-b);
+    const schedule = !weekly ? "Any time" : weekdays.length === 7 ? "Daily" :
+      weekdays.map(n => weekdayNames[n]).join(" · ");
+    const clean = {id, source, title:str(p.title, "a program name", 100), kind:p.kind, weekdays, schedule};
+    if (p.workouts === undefined) return Object.assign(clean, targets(p));
+    check(weekly && Array.isArray(p.workouts) && p.workouts.length === weekdays.length,
+      "Add a workout for each selected weekday.");
+    // Equal length plus one match per distinct weekday excludes extra and duplicate days.
+    const workouts = weekdays.map(n => {
+      const w = p.workouts.find(item => item && item.weekday === n);
+      check(w && typeof w.note === "string", "Check the workout for " + weekdayNames[n] + ".");
+      return Object.assign({weekday:n}, targets(w));
+    });
+    // The top-level summary is always derived, never a second editable prescription.
+    return Object.assign(clean, targets(workouts[0]), {workouts});
+  }
+
+  // A personal template keeps its original ID as the root. Editing advances
+  // the revision, leaving any active run and its recorded workouts untouched.
+  function lineage(id) {
+    const match = typeof id === "string" && /^([a-z]+-mine-[1-9]\d*)(?:-r([1-9]\d*))?$/.exec(id);
+    check(match && Number.isSafeInteger(Number(match[2] || 0)), "Invalid personal program ID.");
+    return {root:match[1], revision:Number(match[2] || 0)};
+  }
+
+  function choices(c, today) {
+    // The assignment starts on confirmation, with recovery days in between.
+    // Freeze the weekdays and sets for the whole run, even after a coach edit.
+    const anchor = weekday(today);
+    const assigned = template({
+      title:c.plan.title, moves:c.plan.moves, kind:"weekly", rest:90,
+      note:"Keep your wrist stacked.", weekdays:[0,2,4].map(n => (anchor + n) % 7)
+    }, "coach", c.id + "-coach-" + (c.programRevision || 0));
+    const available = template({
+      title:"Wrist control", kind:"normal", rest:60, note:"Pause at the top.",
+      moves:["Left","Right"].map(side => ({name:"Cable cupping", side, kg:8, reps:10, rpe:7}))
+    }, "available", c.id + "-wrist");
+    const list = [assigned, available, ...(c.myPrograms || [])];
+    if (c.activeProgram) {
+      const index = list.findIndex(p => p.id === c.activeProgram.id);
+      if (index < 0) list.unshift(c.activeProgram); // A superseded assignment or personal revision.
+      else list[index] = c.activeProgram;
+    }
+    return list;
+  }
+
+  function trainingDay(c, key, today) {
+    const p = c.activeProgram;
+    if (p && p.kind === "weekly" && key >= p.start) {
+      if (!p.weekdays.includes(weekday(key))) return "rest";
+      if (key > today) return "upcoming";
+      return c.logs.some(log => log.runID === p.runID && log.day === key) ? "completed" : "training";
+    }
+    // Old undated workouts used an instant only. No old entry migrates or
+    // silently completes a newly activated prescription for the same date.
+    return c.logs.some(log => (log.day || sgtDay(Date.parse(log.date))) === key) ? "completed" : "before";
+  }
+
+  function training(state, {now = Date.now(), day: selected, offset = 0} = {}) {
+    check(state.role === "owner" || (state.role === "client" && state.selected === ownID),
+      "Choose a training role.");
+    const c = state.clients.find(x => x.id === state.selected && x.coach === coach);
+    check(c, "Client outside your roster.");
+    check(Number.isFinite(now) && [-1,0,1].includes(offset), "Invalid training query.");
+    const today = sgtDay(now);
+    const target = dayStamp(selected === undefined ? today : selected) + 7 * offset * day;
+    const key = iso(target).slice(0, 10);
+    const monday = target - weekday(key) * day;
+    const days = Array.from({length:7}, (_, i) => {
+      const key = iso(monday + i * day).slice(0, 10);
+      return {key, number:Number(key.slice(-2)), state:trainingDay(c, key, today)};
+    });
+    // Coach sees the current run and assignment, never unused personal templates.
+    const programs = choices(c, today).filter(p =>
+      state.role === "client" || p.source !== "mine" || p.runID);
+    const editableIDs = state.role === "client" ? (c.myPrograms || []).map(p => p.id) : [];
+    return clone({today, selected:key, days, programs, editableIDs, active:c.activeProgram || null});
+  }
+
+  // Archives may arrive with object keys reordered. Array order is significant.
+  function sameData(a,b) {
+    if (a === b) return true;
+    if (!a || !b || typeof a !== "object" || typeof b !== "object" ||
+        Array.isArray(a) !== Array.isArray(b)) return false;
+    const keys = Object.keys(a);
+    return keys.length === Object.keys(b).length && keys.every(k => sameData(a[k], b[k]));
+  }
+
+  // The v1 save envelope also accepts clients without any v0.5 fields.
+  function validatePrograms(c) {
+    const revision = c.programRevision === undefined ? 0 : c.programRevision;
+    const runs = c.programRuns === undefined ? 0 : c.programRuns;
+    const mine = c.myPrograms === undefined ? [] : c.myPrograms;
+    const valid = ok => check(ok, "Invalid saved training program.");
+    valid(Number.isSafeInteger(revision) && revision >= 0 && Number.isSafeInteger(runs) && runs >= 0);
+    valid(Array.isArray(mine) && Array.isArray(c.logs));
+    const runPrefix = c.id + "-run-";
+    const revisions = new Map(), titles = new Set();
+    mine.forEach((p, i) => {
+      valid(p && p.source === "mine" && sameData(p, template(p, "mine", p.id)));
+      const {root, revision} = lineage(p.id);
+      valid(root === c.id + "-mine-" + (mine.length-i) && !titles.has(p.title.toLowerCase()));
+      titles.add(p.title.toLowerCase());
+      revisions.set(root, {revision, program:p});
+    });
+    const active = c.activeProgram;
+    if (runs) {
+      valid(active && active.runID === runPrefix + runs);
+      const name = active.source;
+      const {runID, start, ...snapshot} = active;
+      valid(sameData(snapshot, template(active, name, active.id)));
+      if (name === "mine") {
+        const {root, revision} = lineage(active.id);
+        const current = revisions.get(root);
+        valid(current && revision <= current.revision);
+        if (revision === current.revision) valid(sameData(snapshot, current.program));
+        else valid(!mine.some(p => p !== current.program && p.title.toLowerCase() === active.title.toLowerCase()));
+      }
+      else if (name === "available") valid(active.id === c.id + "-wrist" && active.kind === "normal");
+      else {
+        const n = Number(String(active.id).split("-").pop());
+        valid(name === "coach" && active.kind === "weekly" && Number.isSafeInteger(n) &&
+          n >= 0 && n <= revision && active.id === c.id + "-coach-" + n);
+      }
+      if (active.kind === "weekly") dayStamp(start);
+      else valid(start === undefined);
+    } else valid(active === undefined);
+    const completed = new Set();
+    for (const log of c.logs) {
+      valid(Number.isFinite(Date.parse(log.date)));
+      const hasDetails = log.prescribedRest !== undefined || log.prescribedNote !== undefined;
+      if (log.runID === undefined) {
+        valid(!hasDetails && log.day === undefined && log.prescribed === undefined && log.programTitle === undefined);
+        continue;
+      }
+      const n = Number(String(log.runID).split("-").pop());
+      valid(Number.isSafeInteger(n) && n > 0 && n <= runs && log.runID === runPrefix + n);
+      str(log.programTitle, "a program name", 100);
+      sets(log.prescribed);
+      if (hasDetails) {
+        number(log.prescribedRest, "rest (seconds)", 0, 3600, true);
+        valid(typeof log.prescribedNote === "string" && log.prescribedNote.length <= 500);
+      }
+      if (log.day !== undefined) {
+        dayStamp(log.day);
+        const key = log.runID + "/" + log.day;
+        valid(!completed.has(key) && log.day <= sgtDay(Date.parse(log.date)));
+        completed.add(key);
+      }
+      if (n === runs) {
+        valid(active.kind === "weekly" ?
+          log.day >= active.start && active.weekdays.includes(weekday(log.day)) : log.day === undefined);
+        const planned = prescription(active, log.day);
+        valid(log.programTitle === active.title && sameData(log.prescribed, planned.moves));
+        // Old logs predate rest and cue snapshots. Split workouts always include both.
+        if (hasDetails || active.workouts)
+          valid(log.prescribedRest === planned.rest && log.prescribedNote === planned.note);
+      }
+    }
+    return true;
+  }
+
+  // Wonton boundary. The provider receives a short, detached request and can
+  // only propose data. The client reducer owns identity, dates and all writes.
+  function nutrition() {
+    if (typeof Nutrition !== "undefined") return Nutrition;
+    if (typeof module !== "undefined" && module.exports) return require("./nutrition.js");
+    throw new Error("The offline meal estimator is unavailable.");
+  }
+  function nutritionValues(item, goal) {
+    return {kcal:number(item.kcal, "kcal", 1, 12000, true),
+      protein:number(item.protein, "protein (g)", goal ? 1 : 0, 700)};
+  }
+  // Never send reference IDs, corrections or captions to the text estimator.
+  function mealValues({date,name,kcal,protein}) { return {date,name,kcal,protein}; }
+  function privateClient(state) {
+    check(state.role === "client" && state.selected === ownID, "Private client diary.");
+    const c = state.clients.find(x => x.id === ownID && x.coach === coach);
+    check(c && (!c.chat || c.chat.client === c.id), "Cannot open this diary.");
+    return c;
+  }
+  function diary(c, today) {
+    let kcal = 0, protein = 0, latest = null;
+    for (let i=0; i<c.meals.length; i++) {
+      const meal = c.meals[i];
+      if (sgtDay(Date.parse(meal.date)) !== today) continue;
+      if (!latest) latest = Object.assign({index:i}, mealValues(meal));
+      kcal += meal.kcal;
+      protein += meal.protein;
+    }
+    return {totals:{kcal, protein:Math.round(protein*100)/100},latest};
+  }
+  function food(state, {now = Date.now()} = {}) {
+    const c = privateClient(state);
+    check(Number.isFinite(now), "Cannot open this diary.");
+    const today = sgtDay(now), chat = c.chat;
+    const pending = chat && chat.day === today ? chat.pending : null;
+    const ids = new Set(pending && chat.sourceIDs || []);
+    const draftMedia = chat ? chat.messages.filter(m => m.attachment && ids.has(m.id)) : [];
+    const canEdit = !(chat && chat.day === today && (pending || chat.context || chat.sourceIDs?.length));
+    return clone({today, canEdit, totals:diary(c,today).totals, target:c.target, meals:c.meals.map(mealValues),
+      messages:chat ? chat.messages : [], pending:pending || null, draftMedia, profile:chat ? chat.profile : {},
+      exampleTarget:!(chat ? chat.chosen : hasGoal(state,c))});
+  }
+
+  // Format Singapore civil dates once, for both SwiftUI and the offline
+  // preview. These display fields are never part of a stored meal or archive.
+  const months = ["January","February","March","April","May","June","July","August",
+    "September","October","November","December"];
+  const longWeekdays = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+  function historyLabels(days,today) {
+    const start = days[0].day, end = days[6].day, splitYear = start.slice(0,4) !== end.slice(0,4);
+    const thisMonday = dayStamp(today) - weekday(today)*day;
+    const delta = (dayStamp(start)-thisMonday)/(7*day);
+    const full = days.map((row,i) => {
+      const key = row.day, year = key.slice(0,4), month = months[Number(key.slice(5,7))-1];
+      const n = Number(key.slice(8)), count = row.meals.length;
+      const date = longWeekdays[i]+", "+n+" "+month+" "+year;
+      row.monthTitle = month+(splitYear || year !== today.slice(0,4) ? " "+year : "");
+      row.weekday = weekdayNames[i];
+      row.number = n;
+      row.shortDate = n+" "+month.slice(0,3);
+      row.spoken = (key === today ? "Today, " : "")+date+", "+count+(count === 1 ? " meal" : " meals")+
+        ", "+row.totals.kcal+" calories, "+row.totals.protein+" grams of protein";
+      return date;
+    });
+    const first = start.slice(0,7) === end.slice(0,7) ? days[0].number : days[0].shortDate;
+    const range = first+"–"+days[6].shortDate;
+    const label = delta === 0 ? "This week" : delta === -1 ? "Last week" : delta === 1 ? "Next week" : range;
+    return {range,label,spoken:full[0]+" to "+full[6]+", Singapore time"};
+  }
+
+  // History is a read-only projection. A reference is resolved only by a
+  // confirmed link into this client's messages, never by date or proximity.
+  function foodWeek(state, {now = Date.now(), day: selected, offset = 0} = {}) {
+    const c = privateClient(state);
+    check(Number.isFinite(now) && [-1,0,1].includes(offset), "Invalid week.");
+    const today = sgtDay(now), key = selected === undefined ? today : selected;
+    const monday = dayStamp(key) + (7*offset - weekday(key))*day;
+    const days = Array.from({length:7}, (_,i) => ({
+      day:iso(monday + i*day).slice(0,10), totals:{kcal:0,protein:0}, meals:[]
+    }));
+    const start = days[0].day, end = days[6].day;
+    dayStamp(start); dayStamp(end);
+    const map = new Map(days.map(d => [d.day,d]));
+    const messages = new Map((c.chat?.messages || []).filter(m => m.role === "user").map(m => [m.id,m]));
+    const totals = {kcal:0,protein:0};
+    c.meals.forEach((item,index) => {
+      const slot = map.get(sgtDay(Date.parse(item.date)));
+      if (!slot) return;
+      const trail = item.trail;
+      const references = (trail?.ids || []).map(id => messages.get(id)).filter(Boolean);
+      slot.meals.push(Object.assign(mealValues(item), {index,references,
+        ingredients:nutrition().portions(trail?.portions),corrections:trail?.changes || []}));
+      for (const t of [slot.totals, totals]) {
+        t.kcal += item.kcal;
+        t.protein += item.protein;
+      }
+    });
+    for (const d of days) {
+      d.meals.sort((a,b) => Date.parse(b.date) - Date.parse(a.date) || a.index - b.index);
+      d.totals.protein = Math.round(d.totals.protein*100)/100;
+    }
+    totals.protein = Math.round(totals.protein*100)/100;
+    return clone({today,start,end,totals,days,...historyLabels(days,today)});
+  }
+
+  const topics = ["goal","targets","routine","preferences"];
+  const prompts = {
+    goal:"What would you like your meals to help with?",
+    targets:"Do you have daily calorie and protein targets, or would you like guidance?",
+    routine:"When do you usually eat or train?",
+    preferences:"Any foods you prefer or avoid?"
+  };
+  function hasGoal(state,c) {
+    return c.target.kcal !== 2200 || c.target.protein !== 135 ||
+      state.audit.some(x => x.client === c.id && x.type === "target");
+  }
+  function nextTopic(chat) {
+    return topics.find(key => chat.profile[key] === undefined) || "";
+  }
+  function ask(chat, prefix = "") {
+    chat.asked = nextTopic(chat);
+    const prompt = prompts[chat.asked] || "You’re set. Tell me what you ate or ask about today’s totals.";
+    return prefix ? prefix + " " + prompt : prompt;
+  }
+  // Account for details offered together. A food request can interrupt setup
+  // at any point, even before any profile answers have been given.
+  function learn(chat, text) {
+    const line = text.trim().toLowerCase().replace(/[.!?]+$/, "");
+    const profile = chat.profile;
+    if (/^(?:pause|later|not now|maybe later|skip (?:setup|all)|ask me later|stop setup)$/.test(line)) {
+      chat.paused = true;
+      chat.asked = "";
+      return "Paused. Say “resume” whenever you’re ready.";
+    }
+    if (/^(?:resume|continue|resume setup|finish setup|continue setup)$/.test(line)) {
+      chat.paused = false;
+      return ask(chat);
+    }
+    const modify = /^(?:update|change|edit|set)(?: my)? (?:nutrition |dietary )?(goal|goals|routine|preferences|targets?)$/.exec(line);
+    if (modify) {
+      const key = ["target","goals"].includes(modify[1]) ? "targets" : modify[1];
+      chat.asked = key;
+      return prompts[key];
+    }
+    const key = chat.asked;
+    if (key === "targets" && !/\d/.test(line) &&
+        /^(?:yes|i do|i have (?:a )?target|i only know my protein target|i know my targets)$/.test(line))
+      return "Send both your daily kcal and grams of protein, or say “skip” for now.";
+    if (key && /^(skip|pass|prefer not to say|i don['’]?t know|not sure|unknown|unsure|idk)$/.test(line)) {
+      if (profile[key] === undefined) profile[key] = "";
+      return ask(chat);
+    }
+    const dietary = /\b(vegetarian|vegan|allergic|allergy|avoid|intolerant|halal|gluten.free|dairy.free|no dairy|no nuts|no allergies|no restrictions|i prefer|i don['’]?t eat)\b/.test(line);
+    const routine = /\b(usually|typically|most days|every morning|every evening|i train|i work out|shift work|i eat (?:at|around|breakfast|lunch|dinner)|meals a day)\b/.test(line);
+    const aim = /\b(lose weight|lose fat|fat loss|cutting|bulking|gain muscle|build muscle|gain weight|maintain|maintenance|more energy|recover|recovery|get stronger|strength|performance|leaner|my (?:nutrition )?goal is)\b/.test(line);
+    const help = /\b(guidance|need help|no targets?|don['’]?t have (?:any |a )?(?:targets?|goals?)|help me choose)\b/.test(line);
+    if (/\b(how many calories should i|how much protein should i|what should my (?:macros|targets|calories)|help me (?:set|calculate|choose) (?:my )?(?:goals|targets|macros))\b/.test(line)) {
+      if (!chat.chosen) profile.targets = "guidance";
+      const answer = "Personal targets depend on your needs. Track a typical day and review it with the coach or a dietitian.";
+      return chat.paused || !nextTopic(chat) ? answer : ask(chat,answer);
+    }
+    if (dietary && !/\?/.test(text) && !/^(?:i (?:ate|had)|log|what|how|can|should)\b/.test(line) &&
+        (chat.pending || chat.context)) {
+      profile.preferences = text;
+      return "I’ll keep that in mind for food ideas.";
+    }
+    if (/^(?:[0-9]+|a|an|one|two|three|four|five|six|seven|eight|nine|ten)\s+(?:boiled |large )?eggs?$/.test(line) ||
+        /^(?:rice|chicken|eggs?|laksa|soup|pizza|toast|pasta|chicken rice)$/i.test(line)) return null;
+    // Leave actual meal requests, numeric goals and conversational questions to the provider.
+    if (/\b(kcal|kcals|calories?|cals?|protein|grams?)\b|\d\s*g\b/.test(line) ||
+        /^(?:how (?:many|much)|what |can (?:i|you) |did i |should i |any ideas|actually|instead|add |remove |log |i (?:ate|had) |today|yesterday)/.test(line) ||
+        /^(?:yes|confirm|save|ok|thanks|hello|hi)$/.test(line)) return null;
+    if (chat.pending || chat.context) return null;
+    if (!key && !dietary && !routine && !aim && !help) return null;
+    if (!dietary && !routine && !aim && !help &&
+        (/\b(eggs?|chicken|rice|laksa|noodles|toast|bread|soup|fish|banana|milk|pizza|yogurt|oats)\b/.test(line)
+          || /\d/.test(line)) && key !== "routine" && key !== "preferences") return null;
+    if (dietary) profile.preferences = text;
+    if (routine) profile.routine = text;
+    if (aim) profile.goal = text;
+    if (help && !chat.chosen) profile.targets = "guidance";
+    if (!dietary && !routine && !aim && !help) {
+      if (key === "targets" && !/^(no|none|help|not yet|nothing)$/.test(line)) return null;
+      profile[key] = key === "targets" ? "guidance" : text;
+    }
+    let prefix = "";
+    if (help || (key === "targets" && profile.targets === "guidance")) {
+      prefix = chat.chosen ? "I’ll keep your confirmed targets until you choose new ones." :
+        "Track a typical day first. The numbers above are examples. The coach can help you choose personal targets.";
+    } else if (dietary) prefix = "I’ll keep that in mind for food ideas.";
+    else if (aim) prefix = "Got it.";
+    if (chat.paused) { chat.asked = ""; return prefix || "Noted."; }
+    return ask(chat,prefix);
+  }
+
+  function checkProposal(item, c) {
+    check(item && ["meal","target","manual"].includes(item.type), "Invalid nutrition proposal.");
+    const manual = item.type === "manual", goal = item.type === "target";
+    const name = goal ? "Daily goal" : str(item.name, "a meal", 240, manual);
+    const values = manual && item.kcal === 0 && item.protein === 0 ?
+      {kcal:0,protein:0} : nutritionValues(item,goal);
+    const clean = Object.assign({type:item.type,name},values);
+    if (item.editIndex !== undefined) {
+      check(!goal, "A meal cannot be a goal.");
+      clean.editIndex = number(item.editIndex, "meal index", 0, c.meals.length-1, true);
+    }
+    return clean;
+  }
+
+  // A conversation holds only opaque references. Binary content stays outside
+  // the archive and never enters the estimator request or the coach view.
+  function mediaRef(a) {
+    check(a && typeof a.id === "string" &&
+      /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(a.id) &&
+      ["photo","video"].includes(a.kind), "Choose a photo or video.");
+    const bytes = number(a.bytes,"file size",1,(a.kind === "photo" ? 5 : 15)*1024*1024,true);
+    const ref = {id:a.id,kind:a.kind,bytes};
+    if (a.container !== undefined) {
+      check(a.kind === "video" && ["mp4","mov","m4v"].includes(a.container), "Unsupported video format.");
+      ref.container = a.container;
+    }
+    check(sameData(ref,a),"Unexpected media fields.");
+    return ref;
+  }
+
+  function validateFood(c, mediaIDs = new Set()) {
+    nutritionValues(c.target,true);
+    check(Array.isArray(c.meals), "Invalid meal history.");
+    for (const meal of c.meals) {
+      str(meal.name,"a meal",240);
+      nutritionValues(meal,false);
+      check(Number.isFinite(Date.parse(meal.date)), "Invalid meal date.");
+    }
+    if (c.chat === undefined) {
+      check(c.meals.every(m => m.trail === undefined), "Missing meal conversation.");
+      return true; // Original v1 envelopes have no chat.
+    }
+    const h = c.chat, valid = ok => check(ok, "Invalid private conversation.");
+    valid(h && h.client === c.id && Array.isArray(h.messages) && h.profile &&
+      typeof h.paused === "boolean" && typeof h.chosen === "boolean" &&
+      (h.asked === "" || topics.includes(h.asked)) && nutrition().validContext(h.context));
+    dayStamp(h.day);
+    for (const [k,v] of Object.entries(h.profile))
+      valid(topics.includes(k) && typeof v === "string" && v.length <= 240);
+    h.messages.forEach((m,i) => {
+      if (m.attachment !== undefined) {
+        const ref = mediaRef(m.attachment);
+        valid(m.role === "user" && !mediaIDs.has(ref.id.toLowerCase()));
+        mediaIDs.add(ref.id.toLowerCase());
+      }
+      valid(m.id === c.id+"-m"+(i+1) && ["user","assistant"].includes(m.role) &&
+        Number.isFinite(Date.parse(m.date)) && typeof m.text === "string" && m.text.trim() &&
+        m.text.length <= (m.role === "user" ? 240 : 1000));
+    });
+    // Require a single owner and one destination for every linked message.
+    // Old conversations have no links. Do not infer links when restoring them.
+    const used = new Set(), lookup = new Map(h.messages.map((m,i) => [m.id,{m,i}]));
+    function links(ids,draft) {
+      valid(Array.isArray(ids));
+      let prior = -1;
+      for (const id of ids) {
+        const found = lookup.get(id);
+        valid(found && found.m.role === "user" && !used.has(id) && found.i > prior);
+        if (draft) valid(sgtDay(Date.parse(found.m.date)) === h.day &&
+          h.pending?.type !== "target" && (found.m.attachment || h.pending || h.context));
+        prior = found.i;
+        used.add(id);
+      }
+    }
+    for (const m of c.meals) if (m.trail !== undefined) {
+      const tr = m.trail;
+      valid(tr && Object.keys(tr).length === 3 && Array.isArray(tr.changes) &&
+        (tr.portions === null || nutrition().portions(tr.portions).length > 0));
+      links(tr.ids,false);
+      for (const old of tr.changes) {
+        valid(old && sameData(old,mealValues(old)) && Number.isFinite(Date.parse(old.date)));
+        str(old.name,"a meal",240);
+        nutritionValues(old,false);
+      }
+    }
+    if (h.sourceIDs !== undefined) links(h.sourceIDs,true);
+    if (h.draftPortions !== undefined) valid(h.pending && h.pending.type === "meal" &&
+      nutrition().portions(h.draftPortions).length > 0);
+    if (h.pending) {
+      const p = h.pending;
+      const proposal = checkProposal(p,c);
+      const m = h.messages.find(x => x.id === p.id);
+      valid(m && m.role === "assistant" && sgtDay(Date.parse(m.date)) === h.day && p.day === h.day &&
+        sameData(p,Object.assign(proposal,{id:p.id,day:h.day})));
+      if (p.editIndex !== undefined) valid(sameData(h.original,c.meals[p.editIndex]));
+      else valid(!h.original);
+    } else valid(!h.original);
+    return true;
+  }
+
+  function converse(s,c,a,now,date) {
+    const dayKey = sgtDay(now);
+    const first = !c.chat;
+    if (first) {
+      const chosen = hasGoal(s,c);
+      c.chat = {client:c.id,day:dayKey,messages:[],profile:chosen ? {targets:"confirmed"} : {},
+        paused:false,chosen,asked:"",context:null,pending:null};
+    }
+    const h = c.chat;
+    function say(text,role="assistant") {
+      const id = c.id+"-m"+(h.messages.length+1);
+      const clean = str(text,"a message",role==="user"?240:1000);
+      h.messages.push({id,date,role,text:role==="user" ? text : clean});
+      return id;
+    }
+    function clearLinks() { delete h.sourceIDs; delete h.draftPortions; }
+    function clear() { h.pending = null; h.context = null; delete h.original; clearLinks(); }
+    function include(id) { (h.sourceIDs || (h.sourceIDs = [])).push(id); }
+    function propose(item,id) {
+      const proposal = checkProposal(item,c);
+      h.pending = Object.assign(proposal,{id,day:dayKey});
+      if (proposal.editIndex !== undefined) h.original = clone(c.meals[proposal.editIndex]);
+      else delete h.original;
+    }
+    if (first) {
+      const intro = h.chosen ? "I’ve kept your daily targets." : "Hi, I’m Wonton.";
+      say(ask(h,intro)+" You can also log a meal, skip or say “later”.");
+    }
+    if (a.type === "chatOpen") return;
+    if (h.day !== dayKey) {
+      clear();
+      h.day = dayKey;
+    }
+    if (a.type === "chatUnlink") {
+      const m = h.messages.find(m => m.id === a.id);
+      check(h.pending && m?.attachment && h.sourceIDs?.includes(a.id), "Reference unavailable.");
+      h.sourceIDs = h.sourceIDs.filter(id => id !== a.id);
+      return;
+    }
+    if (a.type === "chatMedia") {
+      const ref = mediaRef(a.attachment);
+      check(!s.clients.some(x => x.chat?.messages.some(m =>
+        m.attachment?.id.toLowerCase() === ref.id.toLowerCase())), "Duplicate private attachment.");
+      const caption = str(a.text,"a caption",240,true) ? a.text : "";
+      const id = say(caption || (ref.kind === "photo" ? "Photo" : "Video"),"user");
+      if (h.pending?.type !== "target") include(id);
+      h.messages[h.messages.length-1].attachment = ref;
+      h.asked = "";
+      say("I can’t analyze photos or videos offline. What did you eat, and how much?");
+      return;
+    }
+    if (a.type === "chatDiscard" || a.type === "chatConfirm") {
+      const p = h.pending;
+      check(p && a.id === p.id, "That draft has changed or expired. Check the latest message.");
+      if (a.type === "chatDiscard") { clear(); say("Discarded."); return; }
+      const goal = p.type === "target";
+      const values = nutritionValues(a,goal);
+      if (goal) {
+        c.target = values;
+        h.chosen = true;
+        h.profile.targets = "confirmed";
+      } else {
+        const entry = Object.assign({date,name:str(a.name,"a meal",240)},values);
+        const previous = h.original;
+        const trail = previous?.trail ? clone(previous.trail) : {ids:[],portions:null,changes:[]};
+        if (h.sourceIDs) trail.ids = trail.ids.concat(h.sourceIDs);
+        const portions = h.draftPortions || h.context;
+        if (nutrition().portions(portions).length) trail.portions = clone(portions);
+        if (previous && (previous.name !== entry.name || previous.kcal !== entry.kcal ||
+            previous.protein !== entry.protein)) {
+          trail.changes.unshift(Object.assign(mealValues(previous),{date}));
+        }
+        if (trail.ids.length || trail.changes.length || trail.portions) entry.trail = trail;
+        if (p.editIndex !== undefined) {
+          check(sameData(h.original,c.meals[p.editIndex]), "That meal has changed. Reopen History.");
+          entry.date = h.original.date;
+          c.meals[p.editIndex] = entry;
+        } else c.meals.unshift(entry);
+      }
+      clear();
+      const details = values.kcal+" kcal · "+values.protein+" g protein";
+      if (goal) say(!h.paused && nextTopic(h) ? ask(h,"Targets saved.") : "Daily targets saved. "+details+".");
+      else {
+        let text = (p.editIndex !== undefined ? "Updated " : "Logged ") + str(a.name,"a meal",240)+" · "+details+".";
+        if (!h.historyTip) { text += " You can edit saved meals in History."; h.historyTip = true; }
+        if (!h.paused && nextTopic(h) && !h.resumeTip) { text += " Say “resume” to finish setup."; h.resumeTip = true; }
+        say(text);
+      }
+      return;
+    }
+    if (a.type === "chatManual" || a.type === "chatEdit") {
+      check(!h.pending, "Confirm or discard the open draft first.");
+      if (a.type === "chatEdit") check(!h.context && !h.sourceIDs?.length, "Finish the current meal first.");
+      const sources = h.sourceIDs;
+      clear();
+      if (a.type === "chatManual" && sources) h.sourceIDs = sources;
+      h.asked = "";
+      if (a.type === "chatManual") {
+        propose({type:"manual",name:"",kcal:0,protein:0},say("Enter the meal and label values."));
+      } else {
+        const index = number(a.index,"meal index",0,c.meals.length-1,true);
+        const item = c.meals[index];
+        propose(Object.assign({},item,{type:"meal",editIndex:index}),say("Review the changes to this meal."));
+      }
+      return;
+    }
+
+    const text = str(a.text,"a message",240);
+    const inputID = say(a.text,"user");
+    const learning = learn(h,text);
+    if (learning) {
+      if (!h.pending && !h.context) clearLinks();
+      say(learning);
+      return;
+    }
+    const view = diary(c,dayKey);
+    const goalReply = h.asked === "targets" && !h.pending && /\d/.test(text) &&
+      /\b(kcals?|calories?)\b/i.test(text) && /protein/i.test(text) &&
+      !/\b(ate|had|log|meal|left|remaining)\b/i.test(text);
+    h.asked = "";
+    const request = {text:goalReply ? "Goal: "+text : text, context:h.context,pending:h.pending,
+      latest:view.latest, totals:view.totals, target:c.target, profile:h.profile};
+    const reply = nutrition().respond(clone(request));
+    check(reply && typeof reply.text === "string", "Please try that message again.");
+    let answer = reply.text;
+    if (!h.chosen && answer.startsWith("Your daily goal is ")) answer = answer.replace("Your daily goal is ", "The example targets are ");
+    if (!h.chosen && /\b(left|remaining|one option is)\b/i.test(answer)) answer += " Based on example targets.";
+    if (reply.proposal && reply.proposal.type === "meal" && !h.reviewTip) {
+      answer += " You can correct a portion here before confirming.";
+      h.reviewTip = true;
+    }
+    if (/\b(dinner|lunch|what (?:can|should) i eat|meal ideas?)\b/i.test(text) &&
+        !reply.proposal && !h.dinnerTip) {
+      answer += " Ask what’s left today to check your totals.";
+      h.dinnerTip = true;
+    }
+    const id = say(answer);
+    const mealTurn = reply.proposal ? reply.proposal.type !== "target" : !!reply.context;
+    if (mealTurn) {
+      const continuing = nutrition().continuesMeal(text,h.context,h.pending);
+      if ((h.context || h.pending) && !continuing) clearLinks();
+      include(inputID);
+      if (nutrition().portions(reply.context).length) h.draftPortions = clone(reply.context);
+      else if (!reply.proposal || !continuing) delete h.draftPortions;
+    } else if (reply.proposal || (!h.pending && !h.context)) clearLinks();
+    if (reply.proposal === null) {
+      h.pending = null;
+      delete h.original;
+    } else if (reply.proposal !== undefined) {
+      const edit = reply.proposal.editIndex;
+      if (edit !== undefined)
+        check(edit === (h.pending && h.pending.editIndex !== undefined ? h.pending.editIndex :
+          view.latest ? view.latest.index : -1), "Review this meal in History.");
+      propose(reply.proposal,id);
+      h.context = null;
+    }
+    if (reply.context !== undefined) {
+      check(nutrition().validContext(reply.context), "Please restate that portion.");
+      h.context = clone(reply.context);
+    }
+  }
+
+  function apply(state, action) {
+    check(action && typeof action.type === "string", "Unknown action.");
+    const s = clone(state), a = action, now = Date.now(), date = iso(now);
+    const owner = s.role === "owner", client = s.role === "client";
+    const authorized = id => s.clients.find(c => c.id === id && c.coach === coach);
+    const c = authorized(s.selected);
+    if (a.type === "role") {
+      check(["guest","client","owner"].includes(a.role), "Unknown demo role.");
+      s.role = a.role;
+      s.selected = ownID;
+      return s;
+    }
+    check(owner || (client && s.selected === ownID), "Select an authorized demo role.");
+    check(c, "Client outside your roster.");
+    if (["select", "assign", "open", "close"].includes(a.type)) check(owner, "Coach only.");
+    else check(client, "Client only.");
+    const active = Date.parse(c.until) > now;
+    function slot(id) {
+      const row = s.slots.find(x => x.id === id);
+      check(row && Date.parse(row.date) > now, "Choose an upcoming session.");
+      return row;
+    }
+    function available(id) {
+      const row = slot(id);
+      check(row.client === "", "That time is already booked.");
+      check(active && Date.parse(row.date) + hour <= Date.parse(c.until),
+        "Your membership must cover the full session.");
+      return row;
+    }
+    function ownBooking(id) {
+      const row = slot(id);
+      check(row.client === c.id, "Choose one of your bookings.");
+      return row;
+    }
+    function clear(row) { row.client = ""; row.note = ""; }
+
+    switch (a.type) {
+      case "select":
+        check(authorized(a.id), "Client outside your roster.");
+        s.selected = a.id;
+        return s;
+      case "onboard":
+        c.goal = str(a.goal, "a training goal", 250);
+        break;
+      case "assign":
+        check(a.plan, "Choose a program.");
+        c.plan = {title:str(a.plan.title, "a program name", 100), moves:sets(a.plan.moves)};
+        c.programRevision = (c.programRevision || 0) + 1;
+        break;
+      case "createProgram":
+      case "editProgram": {
+        if (!c.myPrograms) c.myPrograms = [];
+        const mine = c.myPrograms, editing = a.type === "editProgram";
+        const index = editing ? mine.findIndex(p => p.id === a.id) : -1;
+        let id = c.id + "-mine-" + (mine.length + 1);
+        if (editing) {
+          check(index !== -1 && a.program && (a.program.id === undefined || a.program.id === a.id) &&
+            (a.program.source === undefined || a.program.source === "mine"), "Choose a current personal program.");
+          const {root, revision} = lineage(a.id);
+          check(Number.isSafeInteger(revision + 1), "Program revision limit reached.");
+          id = root + "-r" + (revision + 1);
+        }
+        const p = template(a.program, "mine", id);
+        const unique = choices(c, sgtDay(now)).every(other =>
+          other.title.toLowerCase() !== p.title.toLowerCase() ||
+          (editing && other.source === "mine" && lineage(other.id).root === lineage(id).root));
+        check(unique, "Choose a different program name.");
+        if (editing) mine[index] = p;
+        else mine.unshift(p);
+        break;
+      }
+      case "startProgram": {
+        const today = sgtDay(now);
+        const selected = choices(c, today).find(p => p.id === a.id);
+        check(selected, "Choose an available program.");
+        check(!selected.runID, "That program is already active.");
+        c.programRuns = (c.programRuns || 0) + 1;
+        c.activeProgram = clone(selected);
+        c.activeProgram.runID = c.id + "-run-" + c.programRuns;
+        if (selected.kind === "weekly") c.activeProgram.start = today;
+        break;
+      }
+      case "log": {
+        const log = {date, sets:sets(a.sets), note:str(a.note, "a note", 500, true)};
+        const p = c.activeProgram;
+        if (p || a.runID !== undefined || a.day !== undefined) {
+          check(p && a.runID === p.runID, "The active program changed. Check your workout.");
+          if (p.kind === "weekly") {
+            dayStamp(a.day);
+            check(trainingDay(c, a.day, sgtDay(now)) === "training", "Choose an unfinished training day.");
+            log.day = a.day;
+          } else check(a.day === undefined, "Normal workouts have no scheduled date.");
+          const planned = prescription(p, log.day);
+          Object.assign(log, {runID:p.runID, programTitle:p.title, prescribed:clone(planned.moves),
+            prescribedRest:planned.rest, prescribedNote:planned.note});
+        }
+        c.logs.unshift(log);
+        break;
+      }
+      case "pay": {
+        const id = str(a.id, "a simulation ID", 160);
+        check(["join","renew","extra"].includes(a.product) && typeof a.success === "boolean",
+          "Choose a valid simulated payment and result.");
+        for (const user of s.clients) {
+          const old = user.payments.find(p => p.id === id);
+          if (old) {
+            check(user === c && old.product === a.product && old.success === a.success,
+              "That payment ID was already used.");
+            return s; // A duplicate event never grants additional credit.
+          }
+        }
+        if (a.product === "join") check(!c.months, "The first month is available once.");
+        if (a.product === "renew") check(c.months > 0, "Join before renewing.");
+        if (a.product === "extra") check(active, "Activate a membership first.");
+        const product = products[a.product];
+        c.payments.unshift({date, product:a.product, amount:product.amount, success:a.success, id});
+        if (a.success) {
+          if (a.product !== "extra") {
+            if (!active) c.credits = 0;
+            c.until = nextMonth(active ? Date.parse(c.until) : now);
+            c.months++;
+          }
+          c.credits += product.credits;
+        }
+        break;
+      }
+      case "open": {
+        const when = start(a.date);
+        check(when > now, "Choose a future date and time.");
+        check(!s.slots.some(x => Math.abs(Date.parse(x.date) - when) < hour), "Sessions cannot overlap.");
+        s.slots.push({id:"slot-" + when, date:iso(when), client:"", note:""});
+        s.slots.sort((a,b) => Date.parse(a.date) - Date.parse(b.date));
+        break;
+      }
+      case "close":
+        check(!slot(a.id).client, "A booked session cannot be closed.");
+        s.slots = s.slots.filter(x => x.id !== a.id);
+        break;
+      case "book": {
+        const row = available(a.id);
+        check(c.credits >= 1, "You need one session credit.");
+        row.note = str(a.note, "a session note", 500, true);
+        row.client = c.id;
+        c.credits--;
+        break;
+      }
+      case "move": {
+        const from = ownBooking(a.id), to = available(a.to);
+        to.client = c.id;
+        to.note = from.note;
+        clear(from);
+        break;
+      }
+      case "cancel":
+        clear(ownBooking(a.id));
+        c.credits++;
+        break;
+      case "chatUnlink":
+      case "chatMedia":
+      case "chatOpen":
+      case "chat":
+      case "chatManual":
+      case "chatEdit":
+      case "chatDiscard":
+      case "chatConfirm":
+        if (a.type === "chatOpen" && c.chat) return s;
+        converse(s,c,a,now,date);
+        validateFood(c);
+        break;
+      case "target":
+      case "meal": {
+        const goal = a.type === "target";
+        check(!c.chat, "Use the current Wonton confirmation.");
+        const values = nutritionValues(a,goal);
+        if (goal) c.target = values;
+        else c.meals.unshift(Object.assign({date,name:str(a.name, "a meal", 240)}, values));
+        break;
+      }
+      default: throw new Error("Unknown action.");
+    }
+    s.audit.unshift({date, role:s.role, type:a.type, client:["open","close"].includes(a.type) ? "" : c.id});
+    return s;
+  }
+  // Read-only Singapore calendar. The capacity count is the coach's supply,
+  // independent of credit balance. A booking still goes through apply().
+  function calendar(state, {now = Date.now(), day: selected, offset = 0} = {}) {
+    const owner = state.role === "owner";
+    check(owner || (state.role === "client" && state.selected === ownID), "Choose a calendar role.");
+    check(state.clients.some(c => c.id === state.selected && c.coach === coach), "Client outside your roster.");
+    check(Number.isFinite(now) && [-1, 0, 1].includes(offset), "Invalid calendar query.");
+    const key = ms => iso(ms + 8 * hour).slice(0, 10);
+    const today = key(now);
+    const upcoming = state.slots.filter(s => Date.parse(s.date) > now)
+      .sort((a,b) => Date.parse(a.date) - Date.parse(b.date));
+    if (selected === undefined) {
+      const first = owner ? upcoming[0] : (upcoming.find(s => s.client === ownID) ||
+        upcoming.find(s => !s.client));
+      selected = first ? key(Date.parse(first.date)) : today;
+    }
+    const anchor = new Date(selected + "T00:00:00Z");
+    check(typeof selected === "string" && /^\d{4}-\d{2}-\d{2}$/.test(selected) &&
+      Number.isFinite(anchor.getTime()) && iso(anchor.getTime()).startsWith(selected), "Invalid calendar day.");
+    const number = anchor.getUTCDate();
+    anchor.setUTCMonth(anchor.getUTCMonth() + offset, 1);
+    const month = iso(anchor.getTime()).slice(0,7);
+    const leading = (anchor.getUTCDay() + 6) % 7;
+    const last = new Date(anchor.getTime());
+    last.setUTCMonth(last.getUTCMonth() + 1, 0);
+    const length = last.getUTCDate();
+    const days = Array.from({length}, (_, i) => ({
+      key:month + "-" + String(i+1).padStart(2,"0"), number:i+1, open:0, total:0, mine:0, times:[]
+    }));
+    // Do not return slot IDs, notes, client identifiers or the unfiltered roster.
+    for (const slot of upcoming) {
+      const stamp = key(Date.parse(slot.date));
+      if (stamp.slice(0,7) !== month) continue;
+      const d = days[Number(stamp.slice(8))-1];
+      const kind = !slot.client ? "open" : !owner && slot.client === ownID ? "mine" : "booked";
+      d.times.push({date:slot.date, kind});
+      d.total++;
+      if (kind === "open") d.open++;
+      if (kind === "mine") d.mine++;
+    }
+    for (const d of days) {
+      d.level = d.key < today ? "past" : !d.total ? "unavailable" :
+        !d.open ? "full" : d.open === 1 ? "limited" : "plentiful";
+    }
+    return {month, today, selected:days[Math.min(number,length)-1].key, leading, days};
+  }
+
+  return {create, apply, best, calendar, training, validatePrograms, food, foodWeek, validateFood};
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = UA;
+</script>
+<script>// Pure offline demo. No account, network, persistence, or permission to confirm a draft.
+var Nutrition = (function () {
+  "use strict";
+
+  function reply(type, name, hint, kcal = 0, protein = 0) {
+    return { type, name, kcal, protein, hint };
+  }
+
+  function target(line) {
+    const ask = () => reply("question", "Daily goal",
+      "Which daily numbers did you choose? Try “Goal: 2200 kcal and 140 g protein”.");
+    // Require two explicit units and reject ranges, alternatives and other quantities.
+    const numerals = line.replace(/(\d),(?=\d{3}\b)/g, "$1");
+    const energy = /\b(\d+)\s*(?:kcals?|cals?|calories?)\b/.exec(numerals);
+    const grams = /\b(\d+(?:\.\d+)?)\s*(?:g|grams?)\s*(?:of\s+)?protein\b/.exec(numerals)
+      || /\bprotein\s*(?:of|to|:|=)?\s*(\d+(?:\.\d+)?)\s*(?:g|grams?)\b/.exec(numerals);
+    if (!energy || !grams || /(^|[^0-9])\.\d/.test(numerals)
+        || /[-−–—<>]|\b(or|between|under|over|less|more|not|avoid|weekly)\b/.test(line)
+        || (numerals.match(/\d+(?:\.\d+)?/g) || []).length !== 2
+        || /[.\d]\./.test(numerals.replace(grams[0], ""))) return ask();
+    const kcal = Number(energy[1]), protein = Number(grams[1]);
+    if (!(kcal > 0 && kcal <= 12000 && protein > 0 && protein <= 700)) return ask();
+    return reply("target", "Daily goal", "Review your chosen daily values before saving.", kcal, protein);
+  }
+
+  function parse(text) {
+    const note = typeof text === "string" ? text.trim() : "";
+    if (!note || note.length > 240) {
+      return reply("question", "", "Enter a fictional meal or goal in 1–240 characters.");
+    }
+    const line = note.toLowerCase().replace(/[.!]$/, "").trim();
+    const request = /^(?:i want|i would like|i[’']d like)\b/.test(line) && /\bprotein\b/.test(line);
+    if (request || /\b(goals?|targets?|aim(?:ing)?|daily|per day|a day|set my)\b/.test(line)) {
+      return target(line);
+    }
+    const pieces = line.replace(/^(?:(?:i )?(?:ate|had|logged)|log|breakfast|lunch|dinner|snack)\b[:\s]*/, "")
+      .split(/\s*(?:\+|,\s*(?:and\b)?|\band\b|\n)\s*/);
+    const manual = () => reply("manual", note, "Enter the full meal’s kcal and protein manually. No partial estimate was used.");
+    const clarify = () => reply("question", note, "How much did you have? Use cooked grams for rice or chicken and a count for eggs.");
+    if (pieces.length > 20 || pieces.some(part => !part)) return clarify();
+    // Synthetic serving examples. Round individual portions before adding them.
+    let energy = 0, tenths = 0;
+    const basis = new Set();
+    for (const part of pieces) {
+      const egg = /^(\d+|one|two|three|an?)\s*(?:x\s*)?(?:large |boiled )?eggs?$/.exec(part);
+      const food = /^(\d+(?:\.\d+)?)\s*(?:g|grams?)\s*(?:of )?(?:cooked )?((?:white )?rice|chicken(?: breast)?)$/.exec(part);
+      if (egg) {
+        const count = Number(egg[1]) || ({ one: 1, two: 2, three: 3, a: 1, an: 1 })[egg[1]];
+        if (!count || count > 20) return clarify();
+        energy += 72 * count;
+        tenths += 63 * count;
+        basis.add("large eggs");
+      } else if (food) {
+        const grams = Number(food[1]);
+        if (!grams || grams > 5000) return clarify();
+        const rice = food[2].endsWith("rice");
+        energy += Math.round(grams * (rice ? 130 : 165) / 100);
+        tenths += Math.round(grams * (rice ? 27 : 310) / 100);
+        basis.add(rice ? "cooked white rice" : "cooked chicken breast");
+      } else if (/\b(rice|chicken|eggs?)\b/.test(part) && !/\b(fried|raw|dry|uncooked)\b/.test(part)) {
+        return clarify();
+      } else {
+        return manual();
+      }
+    }
+    if (!energy || energy > 12000 || tenths > 7000) return manual();
+    return reply("meal", note, "Demo estimate assuming " + Array.from(basis).join(", ") +
+      ". Edit the combined total before confirming.", energy, tenths / 10);
+  }
+
+  // Offline conversation provider. It can ask, answer or propose. It cannot
+  // mutate a diary. Omitted fields leave the current draft / context in place.
+  const names = {rice:"cooked white rice", chicken:"cooked chicken breast", egg:"eggs"};
+  const counts = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+  const validQuantity = (key,n) => Number.isFinite(n) && n > 0 &&
+    (key === "egg" ? Number.isInteger(n) && n <= 20 : n <= 5000);
+  function validContext(context) {
+    if (context == null) return true;
+    const foods = context.foods;
+    return !Array.isArray(context) && Object.keys(context).length === 1 &&
+      Array.isArray(foods) && foods.length >= 1 && foods.length <= 3 &&
+      foods.every(f => f && Object.keys(f).length === 2 && ["egg","rice","chicken"].includes(f.key) &&
+        (f.qty === null || validQuantity(f.key,f.qty))) &&
+      new Set(foods.map(f => f.key)).size === foods.length;
+  }
+
+  // Strict recognition prevents an unknown ingredient from silently vanishing.
+  function ingredient(piece) {
+    const egg = /^(?:(\d+|[a-z]+)\s*(?:x\s*)?)?(?:large |boiled )?eggs?$/.exec(piece);
+    if (egg) {
+      const qty = !egg[1] ? null : /^(an?)$/.test(egg[1]) ? 1 : Number(egg[1]) || counts.indexOf(egg[1]);
+      if (qty == null || validQuantity("egg",qty)) return {key:"egg",qty};
+    }
+    const forward = /^(?:(\d+(?:\.\d+)?)\s*(?:g|grams?)\s*(?:of )?)?(?:cooked )?((?:white )?rice|chicken(?: breast)?)$/.exec(piece);
+    const reverse = /^(?:cooked )?((?:white )?rice|chicken(?: breast)?)\s+(\d+(?:\.\d+)?)\s*(?:g|grams?)$/.exec(piece);
+    if (!forward && !reverse) return null;
+    const key = (forward ? forward[2] : reverse[1]).endsWith("rice") ? "rice" : "chicken";
+    const qty = forward && !forward[1] ? null : Number(forward ? forward[1] : reverse[2]);
+    return qty == null || validQuantity(key,qty) ? {key,qty} : null;
+  }
+
+  function readFoods(line) {
+    const parts = line.replace(/^(?:for (?:breakfast|lunch|dinner|a snack)[, ]+)?(?:(?:i |i've )?(?:just )?(?:ate|had|eaten|logged)|log|breakfast|lunch|dinner|snack)\b[:\s]*/, "")
+      .replace(/\s+today$/,"")
+      .replace(/\s+for (breakfast|lunch|dinner|a snack)$/,"")
+      .split(/\s*(?:\+|,\s*(?:and\b)?|\band\b|\bwith\b|\n)\s*/);
+    if (parts.length > 3) return null;
+    const foods = parts.map(ingredient);
+    if (!foods.every(Boolean) || !validContext({foods})) return null;
+    return foods;
+  }
+
+  function portion(f) {
+    if (f.key === "egg") return f.qty === 1 ? "1 egg" : f.qty + " eggs";
+    return f.qty + " g " + names[f.key];
+  }
+  const quantityQuestion = key => key === "egg" ? "How many eggs did you have?" :
+    "How many grams of " + (key === "rice" ? "cooked rice" : "cooked chicken breast") + " did you have?";
+  const rounded = n => Math.round(n * 10) / 10;
+  const macros = x => rounded(x.kcal) + " kcal and " + rounded(x.protein) + " g protein";
+  function remaining(totals, goal) {
+    return {kcal:Math.max(0,goal.kcal - totals.kcal), protein:Math.max(0, rounded(goal.protein - totals.protein))};
+  }
+  function suggestion(left, preferences, line) {
+    // Free-text constraints cannot be checked safely by a three-food lookup.
+    const prefs = String(preferences || "").trim().toLowerCase().replace(/[.!]+$/,"");
+    const unrestricted = !prefs || /^(none|no (?:dietary )?(?:restrictions|allergies|preferences?)|anything)$/.test(prefs);
+    const plainRequest = /^(?:please )?(?:what (?:to|can i|should i|could i) (?:have|eat|cook)|(?:can you )?(?:suggest|recommend)(?: me)?(?: an?)?(?: meal| snack)?|(?:any )?(?:meal|snack|dinner|lunch|breakfast) ideas?|what (?:fits|would fit)|what about (?:lunch|dinner|breakfast))(?: (?:for )?(?:lunch|dinner|breakfast|a snack|today|tonight|now|next|please|my remaining (?:calories|macros|targets)))?$/.test(line);
+    if (!unrestricted || !plainRequest) {
+      return "Choose a portion of a food you know fits your needs. " + macros(left) + " left today.";
+    }
+    // Re-use the same portion table as meal estimates. Never propose a log here.
+    const ideas = ["150 g cooked rice and 100 g cooked chicken breast", "100 g cooked chicken breast",
+      "2 eggs", "1 egg", "100 g cooked rice", "50 g cooked rice"];
+    for (const idea of ideas) {
+      const info = parse(idea);
+      if (info.type === "meal" && info.kcal <= left.kcal && info.protein <= left.protein)
+        return "One option is " + idea + " (about " + macros(info) + ").";
+    }
+    return macros(left) + " left today. I don’t have an example that fits both amounts.";
+  }
+
+  function answer(line, totals, goal, preferences) {
+    const left = remaining(totals, goal);
+    if (/\b(?:yesterday|tomorrow|last (?:week|month)|this week)\b/.test(line))
+      return "I can check today’s totals. Open History for earlier entries.";
+    if (/\b(?:suggest|recommend|(?:meal|snack|lunch|dinner|breakfast) ideas?|what (?:to|can i|should i|could i) (?:have|eat|cook)|what (?:fits|would fit)|what about (?:lunch|dinner|breakfast))\b/.test(line))
+      return suggestion(left,preferences,line);
+    if (/\b(?:left|remaining|how much (?:more|do i need)|how (?:am i|close)|still need|to go|room for)\b/.test(line))
+      return macros(left) + " left today.";
+    if (/\b(?:goal|goals|target|targets)\b/.test(line) && !/\d/.test(line))
+      return "Your daily goal is " + macros(goal) + ".";
+    const info = /^(?:how (?:many calories|much protein|many kcal) (?:are |is )?(?:there )?(?:in|for)|what(?:'s| is) in)\s+(.+)$/.exec(line);
+    if (info) {
+      const food = parse(info[1]);
+      return food.type === "meal" ? "About " + macros(food) + " for " + food.name + "." :
+        "I can estimate counted eggs or cooked rice and chicken breast in grams.";
+    }
+    if (/\b(?:so far|totals?|how much have i|how (?:many calories|much protein) (?:have i|did i)|how much did i|what (?:have i|did i) (?:eat|log)|today's (?:calories|protein)|my progress)\b/.test(line))
+      return "You’ve logged " + macros(totals) + " today. " + macros(left) + " left.";
+    return "";
+  }
+
+  // A macro correction must be fully consumed. The missing value can come
+  // only from an existing estimate or an already confirmed entry.
+  function macroEdit(line, base) {
+    if (!base) return null;
+    let energy, protein;
+    for (const part of line.split(/\s*(?:,\s*(?:and\b)?|\band\b|\+)\s*/)) {
+      const e = /^(\d+)\s*(?:kcals?|cals?|calories?)$/.exec(part);
+      const g = /^(\d+(?:\.\d+)?)\s*(?:g|grams?)\s*(?:of\s+)?protein$/.exec(part) ||
+        /^protein\s*(?:is|to|:|=)?\s*(\d+(?:\.\d+)?)\s*(?:g|grams?)$/.exec(part);
+      if (e && energy === undefined) energy = Number(e[1]);
+      else if (g && protein === undefined) protein = Number(g[1]);
+      else return null;
+    }
+    if (base.type === "manual" && (energy === undefined || protein === undefined)) return null;
+    const kcal = energy === undefined ? base.kcal : energy;
+    const grams = protein === undefined ? base.protein : protein;
+    if (!(kcal >= 1 && kcal <= 12000 && grams >= (base.type === "target" ? 1 : 0) && grams <= 700)) return null;
+    return {type:base.type === "target" ? "target" : "meal", name:base.name, kcal, protein:grams};
+  }
+
+  function changeWords(line) {
+    const correction = /^(?:actually|sorry|i meant|make (?:it|that)|change (?:it|that|my last meal) to|correction|it was|that was|instead)\b[,: ]*/.exec(line);
+    const add = /^(?:also add|add|plus|i also had)\s+/.exec(line);
+    const rest = line.slice((correction || add || [""])[0].length).replace(/^(?:it was|i meant)\s+/,"").replace(/ instead$/,"");
+    return {correction,add,rest};
+  }
+
+  // A replacement meal gets a fresh reference list. A quantity answer, an
+  // explicit correction or a change within an edit stays with the same meal.
+  function continuesMeal(text, context, pending) {
+    const line = text.trim().toLowerCase().replace(/’/g,"'").replace(/[.?!]+$/, "").trim();
+    const {correction,add,rest} = changeWords(line);
+    return !!(correction || add || context?.foods.some(f => f.qty === null) ||
+      pending?.editIndex !== undefined || macroEdit(rest,pending) ||
+      /^(\d+(?:\.\d+)?)\s*(g|grams?)?$/.test(rest));
+  }
+  function portions(context) {
+    return context && validContext(context) && context.foods.every(f => f.qty !== null) ?
+      context.foods.map(portion) : [];
+  }
+
+  function respond({text, pending, context, latest, totals, target:goal, profile} = {}) {
+    const note = typeof text === "string" ? text.trim() : "";
+    if (!note || note.length > 240) return {text:"Tell me about a meal in 1–240 characters."};
+    const line = note.toLowerCase().replace(/’/g,"'").replace(/[.?!]+$/, "").trim();
+    const question = /\?/.test(note) || /^(?:how|what|why|can|do|is|are|will|which|should|could|would|when)\b/.test(line);
+    if (/^(?:yes|yeah|ok(?:ay)?|confirm|save|log (?:it|that)|looks good|thanks?|no|cancel|discard|never mind|nevermind)\b/.test(line))
+      return {text:pending ? "Use the card to confirm or discard this draft." : "There’s no draft to confirm."};
+    if (/^(?:hi|hello|hey|help|what can you do)\b/.test(line))
+      return {text:"Tell me what you ate or ask what’s left today."};
+    if (totals && goal) {
+      const reply = answer(line,totals,goal,profile?.preferences);
+      if (reply) return {text:reply};
+    }
+    if (question) return {text:"I can check today’s totals, estimate a meal or suggest an option."};
+    const {correction,add,rest} = changeWords(line);
+    const previous = correction && !pending && !context ? latest : null;
+    const base = pending || previous || null;
+    const index = pending ? pending.editIndex : previous?.index;
+    const withIndex = proposal => Number.isSafeInteger(index) && index >= 0 && proposal.type !== "target" ?
+      Object.assign({},proposal,{editIndex:index}) : proposal;
+    const changed = !add && macroEdit(rest, base);
+    if (changed && !changed.name) return {text:"Add a meal name and both numbers on the card."};
+    if (changed) return {text:"Check the revised numbers below.",proposal:withIndex(changed),context:null};
+    if (/\b(?:goals?|targets?|aim(?:ing)?|daily|per day|a day)\b/.test(line) ||
+        (/^(?:i want|i would like|i'd like)\b/.test(line) && /\bprotein\b/.test(line))) {
+      const result = target(line);
+      if (result.type !== "target") return {text:"What daily calories and grams of protein did you choose?"};
+      const {type,name,kcal,protein} = result;
+      return {text:"Check your daily goal below.",proposal:{type,name,kcal,protein},context:null};
+    }
+    if (correction && !base && !context) return {text:"Which meal did you mean? Open History to edit a saved meal."};
+    if (base?.type === "target" && correction) return {text:"What daily calories and grams of protein did you choose?"};
+    const saved = validContext(context) && context ? context.foods :
+      base?.name && base.type !== "target" ? readFoods(base.name.toLowerCase()) : null;
+    const waiting = saved?.find(f => f.qty === null);
+    const bare = /^(\d+(?:\.\d+)?)\s*(g|grams?)?$/.exec(rest);
+    let incoming = readFoods(rest);
+    if (!incoming && waiting && !bare) {
+      const unanswered = saved.filter(f => f.qty == null);
+      const answers = rest.split(/\s*(?:,|\band\b|\+)\s*/);
+      if (answers.length === unanswered.length && answers.length > 1 &&
+          answers.every(x => /^\d+(?:\.\d+)?\s*(g|grams?)?$/.test(x))) {
+        incoming = answers.map((value,i) => ingredient(value + " " + names[unanswered[i].key]));
+        if (!incoming.every(Boolean)) return {text:quantityQuestion(waiting.key)};
+      }
+    }
+    if (bare && saved) {
+      const key = waiting ? waiting.key : saved.length === 1 ? saved[0].key : null;
+      if (!key) return {text:"Which food does that amount refer to?"};
+      if (!validQuantity(key, Number(bare[1])) || (key === "egg") === !!bare[2]) return {text:quantityQuestion(key)};
+      incoming = [{key,qty:Number(bare[1])}];
+    }
+    if (/\b(?:kcal|kcals|calories|protein)\b/.test(rest) && base)
+      return {text:"Give both calories and grams of protein, or edit the numbers on the card."};
+    if (!incoming) {
+      if (correction || add || index !== undefined || waiting)
+        return {text:"I can’t estimate that change. Enter the whole meal manually or give all its portions."};
+      return {text:"I can’t estimate that whole meal offline. Enter its calories and protein below.",
+        proposal:{type:"manual",name:note,kcal:0,protein:0},context:null};
+    }
+    if (correction && saved && !waiting && !incoming.some(item => saved.some(f => f.key === item.key)))
+      return {text:"Did you want to add that food? Give the full meal to replace the estimate."};
+    if ((add || correction) && base && !saved)
+      return {text:"Edit the full meal in History or enter its complete calories and protein."};
+    const merging = saved && (waiting || correction || add || index !== undefined);
+    const foods = merging ? saved.map(f => ({...f})) : [];
+    for (const item of incoming) {
+      const prior = foods.find(f => f.key === item.key);
+      if (prior) {
+        if (add && prior.qty != null && item.qty != null) prior.qty += item.qty;
+        else prior.qty = item.qty;
+      } else foods.push({...item});
+    }
+    if (!validContext({foods})) return {text:"Please check the portion sizes or enter the meal manually."};
+    const missing = foods.find(f => f.qty === null);
+    if (missing) {
+      if (index !== undefined) return {text:quantityQuestion(missing.key)};
+      return {text:quantityQuestion(missing.key),context:{foods},proposal:null};
+    }
+    const meal = parse(foods.map(portion).join(" and "));
+    if (meal.type !== "meal") return {text:"I can’t estimate those portions together. Enter the meal manually."};
+    const {type,name,kcal,protein} = meal;
+    return {text:"Estimate for " + name + ". Check the amounts below.",
+      proposal:withIndex({type,name,kcal,protein}),context:{foods}};
+  }
+
+  return { parse, respond, validContext, continuesMeal, portions };
+}());
+if (typeof module !== "undefined" && module.exports) module.exports = Nutrition;
+</script>
+<script>;(function(){
+'use strict'
+const $ = id => document.getElementById(id)
+const esc = x => String(x).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const copy = x => JSON.parse(JSON.stringify(x))
+const price = {join:101,renew:202,extra:51}
+const productName = {join:'First month',renew:'Renewal',extra:'Extra session'}
+const mark = '<svg class="mark" viewBox="0 0 50 34" aria-hidden="true"><path fill="#d2ff55" d="M8 1H18L12 23H20L26 1H36L27 33H7L1 25ZM39 1H46L49 33H39L38 22H33Z"/></svg>'
+const icons = {
+  Today:'M3 10 12 3l9 7v11h-6v-7H9v7H3Z',
+  Train:'M2 9v6m4-9v12M6 12h12M18 6v12m4-9v6',
+  Food:'M4 3v6a3 3 0 0 0 6 0V3M7 3v18M19 21V3c-4 2-5 7-5 11h5',
+  Sessions:'M3 5h18v16H3ZM7 3v5m10-5v5M3 11h18M7 15h2m4 0h2',
+  Plan:'M2 5h20v14H2ZM2 10h20M6 15h4',
+  Clients:'M12 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM2 21a6 6 0 0 1 12 0M16 5a4 4 0 0 1 0 7m2 4q4 0 4 5',
+  Program:'M5 4h14v17H5ZM9 3h6v4H9ZM9 12h6m-6 4h4',
+  Progress:'M3 20V4m0 16h18M7 15l5-6 3 3 6-8',
+  Ledger:'M5 3h14v18l-4-2-3 2-3-2-4 2ZM9 8h6m-6 5h6'
+}
+let s = UA.create(), page = '', rest = 0, sessionNote = '', moving = '', checkout = '', promptText = '', toastTimer, transaction=0
+const client = () => s.clients.find(x=>x.id===s.selected && x.coach==='demo-coach')
+const owner = () => s.role==='owner'
+const stamp = d=>new Date(d).toLocaleString('en-SG',{timeZone:'Asia/Singapore',day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true})
+const val = id=>$(id).value.trim()
+const numeric = id=> val(id)==='' ? NaN : Number(val(id))
+const active = () => Date.parse(client().until)>Date.now()
+const button=(label,act,style='',data='')=>`<button type="button" class="${style}" data-act="${act}" data-param="${esc(data)}">${label}</button>`
+const card=content=>`<section class="card">${content}</section>`
+const heading=(tag,title)=>`<div class="tag lime">${esc(tag)}</div><h1>${esc(title)}</h1>`
+const field=(label,id,v='',type='text',options='')=>`<label>${label}<input id="${id}" type="${type}" value="${esc(v)}" ${options}></label>`
+const msg=(t,bad=false)=>{
+  clearTimeout(toastTimer)
+  $('toast').className=bad?'bad':''
+  $('toast').textContent=t
+  $('toast').hidden=false
+  toastTimer=setTimeout(()=>$('toast').hidden=true,3600)
+}
+function send(type,fields={}){s=UA.apply(s,{type,...fields})}
+function home(){
+  return `<section class="hero">
+  <svg viewBox="0 0 236 248" aria-hidden="true">
+  <g fill="none" stroke="#d2ff55"><circle cx="119" cy="121" r="109"/><circle cx="119" cy="121" r="94" stroke-dasharray="2 7" stroke-width="8"/>
+  <path stroke-width="15" d="m1 219 76-86 5-60 41-30 39 19-29 48-22 10-17 54-61 82"/><path stroke-width="9" d="m83 75 46 19 11 32M99 65l45 20m-33-30 33 13M44 187l42 25"/></g></svg>
+  <span class="tag lime">1:1 coaching &nbsp;/&nbsp; Singapore</span>
+  <h1>Stronger<br>at the<br><span class="lime">table.</span></h1>
+  <p>Personal programs and 1:1 table sessions.</p>
+  ${button('Try the client demo &nbsp; →','role','primary wide','client')}
+  </section>
+  <div class="spread"><h3>Demo Coach</h3><span class="pill">Armwrestling</span></div>
+  <h2>Coaching options</h2>
+  <small>Fictional example pricing · SGD · No charges</small>
+  ${card([['First month','Online coaching + 1 live session',101],['Monthly from month 2','Online coaching + 2 live sessions',202],['Extra live session','One additional 1:1 session',51]].map(([name,desc,cost])=>`<div class="rule"><div class="spread"><b>${name}</b><b class="price">S$${cost}</b></div><p>${desc}</p></div>`).join(''))}
+  ${button('Explore the coach demo','role','wide','owner')}`
+}
+function onboarding(){
+  return heading('Client demo','Meet Taylor Example')+card(`
+  <p>The coach sees your goal and workouts. Food stays private.</p>
+  <label>Training goal<select id="focus"><option>Build wrist control</option><option>Improve left arm strength</option><option>Prepare for table practice</option></select></label>
+  ${button('Start training','onboard','primary wide')}`)
+}
+function status(c){
+  return `<div class="spread"><h3>${Date.parse(c.until)>Date.now()?'Active membership':c.until?'Membership expired':'No active membership'}</h3><span class="pill">${Date.parse(c.until)>Date.now()?c.credits:0} credit${Date.parse(c.until)>Date.now()&&c.credits===1?'':'s'}</span></div>
+  <p>${c.until?'Through '+stamp(c.until)+' SGT':'Try the simulated first month to book.'}</p>`
+}
+function today(c){
+  const p=c.activeProgram||c.plan
+  const next=s.slots.find(q=>q.client===c.id && Date.parse(q.date)>Date.now())
+  return heading('Client demo · '+c.goal,'Hi, '+c.name.split(' ')[0])+`<section class="hero"><span class="tag lime">${c.activeProgram?'Active program':'Assigned by the coach'}</span>
+  <h2>${esc(p.title)}</h2>
+  <p>${p.kind==='weekly'?esc(schedule(p)):p.moves.length+' sets · '+new Set(p.moves.map(q=>q.name)).size+' movements'}</p>
+  ${button(c.activeProgram?'Open workout &nbsp; →':'Choose program &nbsp; →','nav','primary wide','Train')}</section>`+
+  card(status(c)+button(c.months?'Manage plan':'Try membership','nav','wide','Plan'))+
+  card(`<small>Next session</small><h2>${next?stamp(next.date)+' SGT':'No session booked'}</h2>${button(next?'Manage booking':'Find a time','nav','wide','Sessions')}`)+
+  history(c)
+}
+
+function history(c){
+  const best = new Map()
+  c.logs.forEach(l=>l.sets.forEach(x=>best.set(x.name.toLowerCase()+'|'+x.side,x)))
+  return `<h2>Personal records</h2>`+
+    card([...best.values()].map(x=>`<div class="spread rule"><div>${esc(x.name)} <small>${x.side}</small></div><b class="price">${UA.best(c.logs,x.name,x.side)} kg</b></div>`).join(''))+
+    `<h2>Workout history</h2>`+c.logs.map(workoutCard).join('')
+}
+
+const weekdays=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday']
+const dayName=key=>dayLabel(key,{weekday:'long',day:'numeric',month:'long',year:'numeric'})
+const shortDate=key=>dayLabel(key,{day:'numeric',month:'short',year:'numeric'})
+const schedule=p=>p.kind==='normal'?'Normal · Any day':p.schedule
+const details=x=>`${x.kg} kg × ${x.reps} · RPE ${x.rpe}`
+const prescription=rows=>rows.map(x=>`<div class="rule lift"><div><b>${esc(x.name)}</b> <span class="muted">${x.side}</span></div><div>${details(x)}</div></div>`).join('')
+function workoutCard(l){
+  const day=l.day?shortDate(l.day):stamp(l.date)
+  return card(`<small>${day} SGT</small>${l.programTitle?`<h3>${esc(l.programTitle)}</h3>`:''}`+
+    prescription(l.sets)+(l.note?`<p>${esc(l.note)}</p>`:'')+
+    (l.prescribed?`<details><summary>Prescribed sets</summary>${prescription(l.prescribed)}${targetExtras(l.prescribedRest,l.prescribedNote)}</details>`:''))
+}
+
+// Preserve each unfinished log independently while browsing other days or tabs.
+// These buffers are local to the current demo role and never enter the history.
+const buffers=new Map()
+let trainingDay, panel='', pending='', editor=null
+const signature=rows=>JSON.stringify(rows.map(x=>[x.name,x.side,x.kg,x.reps,x.rpe]))
+function editRows(key,rows,name=''){
+  if(!buffers.has(key))buffers.set(key,{key,rows:copy(rows),name,note:'',original:signature(rows)})
+  editor=buffers.get(key)
+  return editor
+}
+function captureRows(){
+  if(page==='Train'&&panel==='builder')buffers.get('builder').title=val('title')
+  if(!editor||!$('lift0'))return
+  editor.rows=editor.rows.map((x,i)=>({name:val('lift'+i),side:val('side'+i),kg:val('kg'+i),reps:val('reps'+i),rpe:val('rpe'+i)}))
+  if(owner()&&$('title'))editor.name=val('title')
+  if($('note'))editor.note=val('note')
+  if($('seconds'))editor.rest=val('seconds')
+}
+function newSet(){return {name:'',side:'Left',kg:10,reps:8,rpe:7}}
+function typedRows(d=editor){
+  const n=x=>x===''?NaN:Number(x)
+  return d.rows.map(x=>({...x,kg:n(x.kg),reps:n(x.reps),rpe:n(x.rpe)}))
+}
+function setEditor(d){
+  return `<datalist id="exercises">${['Belt pronation','Cable cupping','Cable row','Wrist rise','Wrist curl','Hammer curl'].map(k=>`<option value="${k}"></option>`).join('')}</datalist>`+
+    d.rows.map((x,i)=>card(`<div class="spread"><small>Set ${i+1}</small><div>${button('Duplicate','dup','plain compact',i)}${button('Remove','remove','plain compact danger',i)}</div></div>
+    ${field('Exercise','lift'+i,x.name,'text','list="exercises" maxlength="100" placeholder="Choose or type a movement"')}
+    <div class="valuegrid"><label>Arm<select id="side${i}">${['Left','Right','Both'].map(k=>`<option ${k===x.side?'selected':''}>${k}</option>`).join('')}</select></label>
+    ${field('kg','kg'+i,x.kg,'number','step="any" inputmode="decimal"')}
+    ${field('Reps','reps'+i,x.reps,'number','inputmode="numeric"')}
+    ${field('RPE','rpe'+i,x.rpe,'number','step="0.5" inputmode="decimal"')}</div>`)).join('')+
+    button('+ Custom exercise','add','wide')
+}
+function routine(c){
+  const d=editRows('assign-'+c.id,c.plan.moves,c.plan.title)
+  return heading('Coach · '+c.name,'Assign program')+
+    field('Routine title','title',d.name)+setEditor(d)+button('Assign to '+esc(c.name),'saveSets','primary wide')
+}
+
+function dayPlan(p,weekday){
+  return p.workouts?.find(day=>day.weekday===weekday)||p
+}
+function workingCopy(p){
+  return p?{rows:copy(p.moves),rest:p.rest,note:p.note}:{rows:[newSet()],rest:90,note:''}
+}
+function openBuilder(id){
+  const pendingDraft=buffers.get('builder')
+  if(pendingDraft?.id!==id){
+    if(pendingDraft&&!window.confirm('Discard the unfinished program?'))return
+    const t=UA.training(s)
+    const p=id&&t.editableIDs.includes(id)&&t.programs.find(x=>x.id===id)
+    if(id&&!p)throw Error('Only current personal programs are editable.')
+    const days=weekdays.map((_,i)=>p?.weekdays?.includes(i)?workingCopy(dayPlan(p,i)):null)
+    buffers.set('builder',{id,title:p?.title||'',kind:p?.kind||'normal',days,selected:p?.weekdays?.[0]??0,
+      normal:workingCopy(p?.kind==='normal'?p:null)})
+  }
+  panel='builder'
+}
+function workoutPayload(d){
+  return {moves:typedRows(d),rest:d.rest===''?NaN:Number(d.rest),note:d.note}
+}
+function programPayload(b){
+  const payload={title:b.title,kind:b.kind}
+  if(b.kind==='normal')return {...payload,weekdays:[],...workoutPayload(b.normal)}
+  const workouts=b.days.flatMap((d,weekday)=>d?[{weekday,...workoutPayload(d)}]:[])
+  return {...payload,weekdays:workouts.map(d=>d.weekday),workouts}
+}
+function weeklyEditor(b){
+  const selected=b.selected,d=b.days[selected],name=weekdays[selected]
+  const sources=b.days.map((day,i)=>day&&i!==selected?
+    button('Copy '+weekdays[i],'copyDay','',i):'').join('')+
+    (client().myPrograms||[]).filter(p=>p.kind==='normal').map(p=>
+      button('Use '+esc(p.title),'copyNormal','',p.id)).join('')
+  return `<div class="week choose-days" role="group" aria-label="Edit weekday">${weekdays.map((day,i)=>
+      `<button type="button" data-act="weekday" data-param="${i}" class="${b.days[i]?'planned':'off'}"
+        aria-label="${day}, ${b.days[i]?'training':'rest'}" aria-pressed="${selected===i}">${day.slice(0,2)}</button>`).join('')}</div>
+    <div class="spread"><div><h3>${name}</h3><small>${d?'Training':'Rest day'}</small></div>
+      ${d?button('Make rest day','clearDay','plain danger'):button('Add workout','addDay')}</div>`+
+    (sources?`<details class="copies"><summary>Copy from…</summary><div>${sources}</div></details>`:'')
+}
+function builder(){
+  const b=buffers.get('builder'),weekly=b.kind==='weekly'
+  const d=editor=weekly?b.days[b.selected]:b.normal
+  const fields=d?setEditor(d)+field('Rest (seconds)','seconds',d.rest,'number','min="0" max="3600" inputmode="numeric"')+
+    field(weekly?'Day notes':'Program notes','note',d.note,'text','maxlength="500" placeholder="Optional"'):''
+  return `<div class="spread"><h2>${b.id?'Edit':'Create'} program</h2>${button('Cancel','cancelBuild','plain')}</div>`+
+    field('Program name','title',b.title,'text','maxlength="100" placeholder="e.g. Grip strength"')+
+    (b.id?`<p>${weekly?'Weekly recurring':'Normal'}</p>`:`<div class="pair toggle" role="group" aria-label="Schedule">
+      <button type="button" data-act="kind" data-param="normal" aria-pressed="${!weekly}">Normal</button>
+      <button type="button" data-act="kind" data-param="weekly" aria-pressed="${weekly}">Weekly recurring</button></div>`)+
+    (weekly?weeklyEditor(b):'<p>Log any time, without a schedule.</p>')+fields+
+    (b.id===client().activeProgram?.id?'<p>Switch to the saved version to start it.</p>':'')+
+    button(b.id?'Save changes':'Save program','create','primary wide')
+}
+function showTargets(p){
+  if(!p.workouts)return prescription(p.moves)
+  return p.workouts.map(day=>`<details><summary>${weekdays[day.weekday]} · ${day.moves.length} set${day.moves.length===1?'':'s'}</summary>`+
+    prescription(day.moves)+targetExtras(day.rest,day.note)+'</details>').join('')
+}
+function targetExtras(seconds,note){
+  return (seconds===undefined?'':`<small>${seconds?seconds+'s rest':'No rest'}</small>`)+(note?`<p>${esc(note)}</p>`:'')
+}
+function picker(t){
+  function choice(p){
+    const active=t.active?.id===p.id, editable=t.editableIDs.includes(p.id)
+    const old=active&&p.source==='mine'&&!editable
+    const action=active?button('Resume','resume'):p.kind==='normal'?button('Train now','startProgram','',p.id):
+      button(pending===p.id?'Selected':'Select','pick',pending===p.id?'chosen':'',p.id)
+    return `<section class="choice${active?' current':''}"><div class="spread"><div>
+      ${active?`<small class="lime">✓ Active${old?" · Earlier version":""}</small>`:''}
+      <h3>${esc(p.title)}</h3><p>${esc(schedule(p))}${active&&p.start?' · Since '+shortDate(p.start):''}</p></div><div class="choice-buttons">${action}${editable?button('Edit','editProgram','plain',p.id):''}</div></div>
+      ${!active&&pending===p.id?`<div class="targets">${showTargets(p)}</div>
+        ${button((t.active?'Switch':'Start')+' today','startProgram','primary wide',p.id)}`:''}</section>`
+  }
+  const groups=[['coach','Assigned by the coach'],['mine','My programs'],['available','Available']]
+  return `<div class="spread"><h1>Programs</h1>${button('History','history','plain')}</div>`+
+    button('Create program','build','wide')+groups.map(([source,label])=>{
+      const rows=t.programs.filter(p=>p.source===source)
+      return rows.length?`<h2>${label}</h2>`+rows.map(choice).join(''):''
+    }).join('')
+}
+function strip(t){
+  const label=dayLabel(t.selected,{month:'long',year:'numeric'})
+  return `<section class="week-panel" aria-label="Training week in Singapore time">
+    <div class="cal-bar"><h2>${label}</h2>
+      <button type="button" data-act="trainDay" data-param="${t.today}" aria-label="Jump to today">Today</button>
+      <button type="button" data-act="week" data-param="-1" aria-label="Previous week">‹</button>
+      <button type="button" data-act="week" data-param="1" aria-label="Next week">›</button>
+    </div>
+    <div class="week">${t.days.map((d,i)=>{
+      const status=d.state==='before'?'before program':d.state
+      return `<button type="button" class="train-day ${d.state}" id="train-${d.key}" data-act="trainDay" data-param="${d.key}"
+        aria-label="${dayName(d.key)}, ${status}" aria-pressed="${d.key===t.selected}"${d.key===t.today?' aria-current="date"':''}>
+        <small>${weekdays[i][0]}</small><b>${d.number}</b><i aria-hidden="true"></i></button>`
+    }).join('')}</div>
+  </section>`
+}
+function training(c){
+  const t=UA.training(s,{day:trainingDay}), p=t.active
+  if(panel==='history')return button('← Train','resume','plain')+history(c)
+  if(panel==='builder')return builder()
+  if(panel==='picker'||!p)return picker(t)
+  const weekly=p.kind==='weekly'
+  trainingDay=weekly?t.selected:undefined
+  const index=t.days.findIndex(d=>d.key===t.selected)
+  const state=weekly?t.days[index].state:'training'
+  const title={before:'Before program',rest:'Rest day',completed:'Completed',training:'Workout',upcoming:'Upcoming'}[state]
+  const head=`<div class="spread"><div><small class="lime">${weekly?'Weekly · SGT':'Normal'}</small>
+    <h2 class="program-name">${esc(p.title)}</h2></div>${button('Change','change','compact')}</div>`+
+    (weekly?strip(t):'')+`<div class="spread"><h2 aria-live="polite">${title}</h2>${button('History','history','plain')}</div>`
+  if(state==='before'||state==='rest')return head
+  if(state==='completed')return head+c.logs.filter(l=>(l.day||dayOfSlot(l))===t.selected).map(workoutCard).join('')
+  const day=dayPlan(p,index)
+  const target=`<section class="targets"><div class="spread"><small>Prescribed</small><small>${day.rest?day.rest+'s rest':'No rest'}</small></div>
+    ${prescription(day.moves)}${day.note?`<p>${esc(day.note)}</p>`:''}</section>`
+  if(state==='upcoming')return head+target
+  const d=editRows('log-'+p.runID+'-'+(trainingDay||''),day.moves)
+  const timer=day.rest?`<span class="pill" id="rest">Rest timer</span>${button('Start '+day.rest+'s','timer','compact',day.rest)}${button('Stop','stop','plain')}`:''
+  return head+target+`<div class="spread sticky"><h3>Actual</h3>${timer}</div>`+setEditor(d)+
+    field('Session notes','note',d.note,'text','placeholder="Optional"')+button('Save workout','saveSets','primary wide')
+}
+function ledger(c){
+  const choices=c.months?['renew',...(active()?['extra']:[])]:['join']
+  return heading(owner()?c.name:'Membership · Private draft',owner()?'Client ledger':'Your plan')+card(status(c))+
+    (owner()?'':checkout?card(`<small>Simulated checkout · SGD</small><h2>${productName[checkout]} · S$${price[checkout]}</h2>
+      <p>${checkout==='extra'?'One extra live session.':'One month of online coaching + '+(checkout==='join'?'one live session.':'two live sessions.')} No actual charge or automatic renewal.</p>
+      ${button('Simulate success','pay','primary wide','success')}${button('Simulate decline','pay','wide','fail')}${button('Back','back','plain wide')}`):
+    choices.map(k=>button(productName[k]+' · S$'+price[k],'checkout',k==='extra'?'wide':'primary wide',k)).join(''))+
+    `<h2>Simulated payments</h2>`+card(c.payments.map(x=>`<div class="rule"><div class="spread"><b>${productName[x.product]} · S$${x.amount}</b><span class="${x.success?'lime':'danger'}">${x.success?'Success':'Declined'}</span></div><small>${stamp(x.date)} SGT</small></div>`).join('') || '<p>No payments yet.</p>')
+}
+
+let selectedDay, selectedTime=''
+const dayOfSlot = slot=>new Date(Date.parse(slot.date)+28800000).toISOString().slice(0,10)
+const dayLabel = (key,options)=>new Date(key+'T12:00:00Z').toLocaleDateString('en-GB',{timeZone:'UTC',...options})
+function calendarView(cal){
+  const month=dayLabel(cal.selected,{month:'long',year:'numeric'})
+  const cells=cal.days.map(d=>{
+    const today=d.key===cal.today, selected=d.key===cal.selected
+    const label=dayLabel(d.key,{weekday:'long',month:'long',day:'numeric',year:'numeric'})+
+      ', '+(d.level==='past'?'past':d.total?d.open+' of '+d.total+' open':'no slots')+
+      (d.mine?', '+d.mine+' reserved by you':'')
+    return `<button type="button" class="cal-day ${d.level}${d.mine?' reserved':''}" id="day-${d.key}"
+      data-act="day" data-param="${d.key}" aria-label="${esc(label)}" aria-pressed="${selected}"${today?' aria-current="date"':''}>
+      <b>${d.number}</b><em>${d.total?d.open+'/'+d.total:'–'}</em></button>`
+  }).join('')
+  return `<section class="calendar" aria-label="Session availability in Singapore time">
+    <div class="cal-bar"><h2 aria-live="polite">${month}</h2>
+      <button type="button" data-act="day" data-param="${cal.today}" aria-label="Jump to today">Today</button>
+      <button type="button" data-act="month" data-param="-1" aria-label="Previous month">‹</button>
+      <button type="button" data-act="month" data-param="1" aria-label="Next month">›</button>
+    </div>
+    <div class="cal-grid">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>'<span>'+x+'</span>').join('')}
+      ${'<i aria-hidden="true"></i>'.repeat(cal.leading)}${cells}
+    </div>
+    <div class="cal-key"><b>Open / total</b><span class="plentiful">2+ open</span><span class="limited">1 left</span><span class="full">Full</span></div>
+  </section>`
+}
+
+// The grid uses only the calendar's public time and status. Resolve details for
+// one selected reservation, scoped to the active role, outside the grid.
+const timeLabel=date=>new Date(date).toLocaleTimeString('en-GB',
+  {timeZone:'Asia/Singapore',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})
+function timeGrid(day,canAdd){
+  const labels={open:'Available',booked:'Booked',mine:'✓ Yours'}
+  const cells=day.times.map(t=>{
+    const time=timeLabel(t.date), label=labels[t.kind]
+    return `<button type="button" class="slot ${t.kind}" data-act="time" data-param="${esc(t.date)}"
+      aria-pressed="${selectedTime===t.date}" aria-label="${time} ${label}" aria-controls="slot-action">
+      <b>${time}</b><span>${label}</span></button>`
+  })
+  if(canAdd)cells.push(`<button type="button" class="slot new-time" data-act="time" data-param="add"
+    aria-pressed="${selectedTime==='add'}" aria-controls="slot-action">+ Add time</button>`)
+  return cells.length?`<div class="time-grid" role="group" aria-labelledby="daydetail">${cells.join('')}</div>`:
+    '<p>No upcoming times on this day.</p>'
+}
+function slotAction(day,c,canAdd){
+  if(canAdd&&selectedTime==='add'){
+    return field('Start time · SGT','slottime','','time','step="60"')+button('Open slot','open','primary wide')
+  }
+  const time=day.times.find(t=>t.date===selectedTime)
+  if(!time||(!owner()&&time.kind==='booked'))return ''
+  const slot=s.slots.find(x=>x.date===time.date)
+  if(!slot)return ''
+  if(owner()&&time.kind==='booked'){
+    const athlete=s.clients.find(x=>x.coach==='demo-coach'&&x.id===slot.client)
+    return athlete?card(`<h3>${esc(athlete.name)}</h3>${slot.note?'<p>'+esc(slot.note)+'</p>':''}`):''
+  }
+  if(time.kind==='mine'&&slot.client===c.id){
+    if(moving)return ''
+    return card(`<small>Reserved · Simulation</small><h3>${stamp(slot.date)} SGT</h3>
+      ${slot.note?'<p>'+esc(slot.note)+'</p>':''}<div class="pair">
+      ${button('Reschedule','reschedule','wide',slot.id)}${button('Cancel booking','cancel','danger wide',slot.id)}</div>`)
+  }
+  if(time.kind!=='open'||slot.client)return ''
+  if(owner())return button('Close','close','wide danger',slot.id)
+  if(!active()||(!moving&&!c.credits))return button('Get session credits','nav','wide primary','Plan')
+  if(Date.parse(slot.date)+3600000>Date.parse(c.until))return '<p>Outside your membership period.</p>'+button('Manage plan','nav','wide','Plan')
+  if(moving)return button('Move here','move','wide primary',slot.id)
+  return field('Focus for your next session','sessionnote',sessionNote,'text','placeholder="Optional"')+
+    button('Book · 1 credit','book','wide primary',slot.id)
+}
+function sessions(c){
+  const cal=UA.calendar(s,{now:Date.now(),day:selectedDay})
+  selectedDay=cal.selected
+  const day=cal.days.find(d=>d.key===selectedDay)
+  const credits=active()?c.credits:0
+  const canAdd=owner()&&day.key>=cal.today
+  const head=heading('Simulation · Singapore time',owner()?'Coach calendar':'Live sessions')
+  const balance=owner()?'':`<div class="spread session-summary"><b>1:1 with the coach · 60 min</b>
+    <span class="pill">${credits} credit${credits===1?'':'s'}</span></div>`
+  const original=moving&&s.slots.find(x=>x.id===moving&&x.client===c.id)
+  const prompt=original?`<div class="spread moving"><b>Move ${stamp(original.date)}</b>${button('Keep existing time','keep')}</div>`:''
+  const detail=`<h2 id="daydetail" aria-live="polite">${dayLabel(day.key,{weekday:'long',day:'numeric',month:'long'})}</h2>
+    ${timeGrid(day,canAdd)}<div id="slot-action" aria-live="polite">${slotAction(day,c,canAdd)}</div>`
+  return head+balance+prompt+calendarView(cal)+detail
+}
+// Only the reducer owns messages, proposals, diary entries and nutrition goals.
+// These local fields preserve typing across tab switches within one demo role.
+let foodHistory=null, chatOffset=null, foodDay='', foodFields=null, staged=null
+// Blob URLs stay in this one offline page, never in the model. The reducer gets
+// only an opaque ID, media kind and byte count. No filename or file bytes.
+const mediaURLs=new Map()
+function clearAttachment(){
+  if(staged){
+    URL.revokeObjectURL(mediaURLs.get(staged.id))
+    mediaURLs.delete(staged.id)
+    staged=null
+  }
+}
+function chooseAttachment(file){
+  const photo=/^image\/(?:jpeg|png|gif|webp|heic|heif)$/.test(file.type)
+  const video=/^video\/(?:mp4|quicktime|webm)$/.test(file.type)
+  if(!photo&&!video)throw Error('Choose a supported photo or video.')
+  if(!file.size||file.size>(photo?5:15)*1024*1024)throw Error(photo?'Choose a photo up to 5 MiB.':'Choose a video up to 15 MiB.')
+  const id=crypto.randomUUID()
+  clearAttachment()
+  mediaURLs.set(id,URL.createObjectURL(file))
+  staged={id,kind:photo?'photo':'video',bytes:file.size}
+}
+function mediaTag(attachment,preview=false){
+  if(!attachment)return ''
+  const src=mediaURLs.get(attachment.id)
+  if(!src)return '<small>Preview unavailable</small>'
+  const props=`src="${esc(src)}" class="local-media" data-local-id="${esc(attachment.id)}"${preview?' data-preview="'+esc(attachment.id)+'"':''}`
+  return attachment.kind==='photo'?`<img ${props} alt="Local meal photo">`:
+    `<video ${props} controls playsinline preload="metadata" aria-label="Local meal video"></video>`
+}
+const singaporeToday=()=>new Date(Date.now()+28800000).toISOString().slice(0,10)
+function keepTyping(){
+  if($('prompt'))promptText=$('prompt').value
+  if(foodFields&&$('kcal')){
+    if($('mealname'))foodFields.name=$('mealname').value
+    foodFields.kcal=$('kcal').value
+    foodFields.protein=$('protein').value
+  }
+}
+function foodNumbers({totals,target,exampleTarget}){
+  function amount(key,label){
+    const value=totals[key], goal=target[key]
+    return `<div><small>${label}</small><div><b>${value}</b> / ${goal}</div>
+      <progress max="${goal}" value="${Math.min(goal,value)}" aria-hidden="true"></progress></div>`
+  }
+  return `<div class="food-metrics" aria-label="Today's confirmed totals in Singapore time">
+    ${amount('kcal','kcal today · SGT')}${amount('protein','Protein · g')}</div>` +
+    (exampleTarget?'<div class="example-targets">Example targets</div>':'')
+}
+function proposal(p,media){
+  if(!p){foodFields=null;return ''}
+  const goal=p.type==='target', edit=Number.isInteger(p.editIndex)
+  if(foodFields?.id!==p.id){
+    foodFields={id:p.id,name:p.name,kcal:p.kcal||'',protein:p.kcal?p.protein:''}
+  }
+  const f=foodFields, action=goal?'Confirm goal':edit?'Confirm changes':'Confirm meal'
+  const title=goal?'Daily goal':edit?'Edit meal':p.type==='manual'?'Manual entry':'Meal estimate'
+  return `<section class="proposal" aria-label="Unsaved proposal">
+    <div class="spread"><h3>${title}</h3><small>Unsaved</small></div>
+    ${goal?'':field('Meal name','mealname',f.name,'text','maxlength="240"')}
+    <div class="pair">${field('kcal','kcal',f.kcal,'number','min="1" inputmode="numeric"')}
+    ${field('Protein (g)','protein',f.protein,'number','min="0" step="any" inputmode="decimal"')}</div>
+    ${goal||!media.length?'':`<section class="draft-links"><small>Linked to this meal</small>
+      ${media.map((ref,i)=>`<div class="spread"><div id="linked-${i}"><b>${ref.attachment.kind==='photo'?'Photo':'Video'}</b> ${ref.text.toLowerCase()===ref.attachment.kind?'':esc(ref.text)}</div>
+      <button type="button" class="plain" data-act="chatUnlink" data-param="${esc(ref.id)}" aria-describedby="linked-${i}">Exclude</button></div>`).join('')}</section>`}
+    <div class="row">${button('Discard','chatDiscard','plain',p.id)}${button(action,'chatConfirm','primary',p.id)}</div>
+  </section>`
+}
+function conversation(view){
+  let previous=''
+  const bubbles=view.messages.map(m=>{
+    const day=dayOfSlot(m), mine=m.role==='user'
+    const divider=previous===day?'':`<div class="chat-day">${day===view.today?'Today':shortDate(day)}</div>`
+    previous=day
+    return divider+`<p class="bubble ${mine?'mine':'reply'}"><span class="sr-only">${mine?'You':'Wonton'} </span>${mediaTag(m.attachment)}${esc(m.text)}</p>`
+  }).join('')
+  const attach=`<button type="button" class="attach plain" data-act="pickMedia" aria-label="Attach photo or video" title="Local demo files only">+</button>
+    <input type="file" hidden id="media-picker" accept="image/jpeg,image/png,image/gif,image/webp,image/heic,image/heif,video/mp4,video/quicktime,video/webm" aria-label="Choose a demo photo or video">`
+  const preview=staged?`<div class="attachment row">${mediaTag(staged,true)}
+    <span>Local only · No analysis</span>${button('Remove','removeMedia','plain')}</div>`:''
+  const compose=preview+`<div class="composer">
+    ${staged?'':attach}
+    <textarea id="prompt" aria-label="Message Wonton" rows="1" maxlength="240" placeholder="${staged?'Optional caption':'Message Wonton'}" enterkeyhint="send">${esc(promptText)}</textarea>
+    ${button('Send','chat','primary')}</div>`
+  return `<div class="transcript" id="thread" tabindex="0" aria-label="Wonton conversation">
+    <div role="log" aria-label="Messages">${bubbles}</div>${proposal(view.pending,view.draftMedia)}</div>${compose}`
+}
+const macros=m=>`${m.kcal} kcal · ${m.protein} g protein`
+const foodTime=d=>new Date(d).toLocaleTimeString('en-GB',{timeZone:'Asia/Singapore',hour:'2-digit',minute:'2-digit'})
+function foodStamp(date,relativeTo){
+  const day=dayOfSlot({date}), time=foodTime(date)
+  const sameDay=relativeTo&&day===dayOfSlot({date:relativeTo})
+  const full=dayName(day)+', '+time+' Singapore time'
+  return `<time datetime="${esc(date)}" aria-label="${esc(full)}">${sameDay?time:shortDate(day)+' · '+time+' SGT'}</time>`
+}
+function weekHistory(week,selected){
+  const expanded=!!foodHistory.expanded
+  const days=week.days.map(d=>`<button type="button" data-act="foodDay" data-param="${d.day}"
+    aria-label="${esc(d.spoken)}" aria-pressed="${d.day===selected.day}"${d.day===week.today?' aria-current="date"':''}>
+    <span>${d.weekday}</span><b>${d.number}</b><i aria-hidden="true" class="${d.meals.length?'logged':''}"></i>
+  </button>`).join('')
+  return `<div class="week-tools">
+    <h2 aria-live="polite">${esc(selected.monthTitle)}</h2>
+    <button type="button" data-act="foodWeek" data-param="-1" aria-label="Previous week">‹</button>
+    <button type="button" data-act="foodWeek" data-param="0" aria-label="Go to today">Today</button>
+    <button type="button" data-act="foodWeek" data-param="1" aria-label="Next week">›</button>
+    </div>
+    <div class="food-dates" role="group" aria-label="${esc(week.spoken)}">${days}</div>
+    <button type="button" class="food-summary" data-act="foodSummary" aria-expanded="${expanded}"
+      aria-controls="food-rows" aria-label="${esc(week.spoken)}, ${week.totals.kcal+' calories, '+week.totals.protein+' grams of protein'}, ${expanded?'show selected day':'show daily totals'}">
+      <b>${esc(week.label)}</b><span>${macros(week.totals)}</span></button>
+    <div id="food-rows">${expanded?weekRows(week):dayHistory(selected,week.today)}</div>`
+}
+function weekRows(week){
+  return `<div class="day-row day-columns" aria-hidden="true"><span>Day · SGT</span><span>kcal</span><span>Protein</span></div>`+
+    week.days.map(d=>`<button type="button" class="day-row${d.meals.length?'':' empty'}" data-act="foodRow" data-param="${d.day}"
+      aria-label="${esc(d.spoken)}"${d.day===week.today?' aria-current="date"':''}>
+      <span><b>${d.day===week.today?'Today':d.weekday}</b> ${d.shortDate}</span>
+      <span>${d.totals.kcal}</span><span>${d.totals.protein} g</span></button>`).join('')
+}
+function dayHistory(day,today){
+  return `<div class="diary-summary" aria-live="polite">
+    <h2 aria-label="${esc(dayName(day.day))}">${day.day===today?'Today':day.weekday} · ${day.shortDate}</h2>
+    <p>${macros(day.totals)}</p></div>`+
+    (day.meals.map(m=>`<button type="button" class="meal-row" data-act="foodMeal" data-param="${m.index}">
+      ${foodStamp(m.date,m.date)}
+      <span><b>${esc(m.name)}</b><span>${macros(m)}</span></span></button>`).join('')||'<p class="empty-diary">No meals confirmed.</p>')
+}
+function mealHistory(meal,view){
+  const ready=view.canEdit&&!staged&&!promptText.trim()
+  const refs=meal.references.filter(m=>m.role==='user')
+  return button('‹ Day','foodBack','plain diary-back')+
+    `<div class="diary-summary">${foodStamp(meal.date)}<h2>${esc(meal.name)}</h2><p>${macros(meal)}</p></div>
+    ${ready?button('Edit','chatEdit','edit-meal',meal.index):'<p class="hold-edit">Finish the draft in chat before editing.</p>'}
+    ${meal.ingredients.length?`<h3>Reported portions</h3><ul>${meal.ingredients.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+    ${refs.length?`<h3>From chat</h3>${refs.map(m=>`<article class="meal-source">${foodStamp(m.date,meal.date)}
+      ${mediaTag(m.attachment)}<p>${esc(m.text)}</p></article>`).join('')}`:'<p>No references</p>'}
+    ${meal.corrections.length?`<h3>Previous entries</h3>${meal.corrections.map(m=>`<article class="meal-source">
+      ${foodStamp(m.date,meal.date)}<p>${esc(m.name)}</p><span>${macros(m)}</span></article>`).join('')}`:''}`
+}
+function diary(view){
+  const week=UA.foodWeek(s,{day:foodHistory.day})
+  const day=week.days.find(x=>x.day===foodHistory.day)
+  const meal=day?.meals.find(m=>m.index===foodHistory.meal)
+  const content=meal?mealHistory(meal,view):weekHistory(week,day)
+  return `<section class="transcript diary" aria-label="Meal history">${content}</section>`
+}
+function food(){
+  const view=UA.food(s)
+  foodDay=view.today
+  return `<section class="wonton">
+    <div class="spread chat-title"><div><h1>${foodHistory?'Meal history':'Wonton'}</h1><span>Private · Offline simulation</span></div>
+     <div class="row">${foodHistory||view.pending||staged?'':button('Manual','chatManual','plain')}${button(foodHistory?'Back to chat':'History','chatHistory')}</div></div>
+    ${foodHistory?diary(view):foodNumbers(view)+conversation(view)}
+    </section>`
+}
+function roster(c){
+  return heading('Demo Coach · Owner demo','Your athletes')+
+  s.clients.filter(x=>x.coach==='demo-coach').map(x=>button(esc(x.name)+(x.id===c.id?' &nbsp; ✓':''),'select',x.id===c.id?'primary wide':'wide',x.id)).join('')+
+  card(`<small>${esc(c.name)} · ${esc(c.goal||'Goal pending')}</small><h2>${esc(c.plan.title)}</h2><p>${c.logs.length} workouts · ${c.plan.moves.length} assigned sets</p>
+  <p>Active · ${c.activeProgram?esc(c.activeProgram.title)+' · '+esc(schedule(c.activeProgram)):'No program'}</p>
+  <div class="pair">${button('Edit program','nav','wide','Program')}${button('View progress','nav','wide','Progress')}</div>`)+
+  card(status(c)+button('Payment history','nav','wide','Ledger'))+
+  button('Manage availability','nav','wide','Sessions')
+}
+function render(top=true){
+  editor=null
+  const c=client()
+  const tabs=owner()?['Clients','Program','Progress','Sessions','Ledger']:['Today','Train','Food','Sessions','Plan']
+  const guest=s.role==='guest', welcome=!guest&&!owner()&&!c.goal
+  const view={Today:today,Train:training,Food:food,Sessions:sessions,Plan:ledger,Clients:roster,Program:routine,Progress:x=>heading(x.name,'Progress')+history(x),Ledger:ledger}
+  const nav=tabs.map(t=>button(`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[t]}"/></svg>${t}`,'nav',page===t?'on':'',t)).join('')
+  $('app').className=page==='Food'?'food-open':''
+  $('app').innerHTML=`<header><div class="word">${mark}ULTRA ARM</div>${guest?'<span class="pill">Private demo</span>':button('Switch role','role','compact','guest')}</header>
+  ${guest?home():welcome?onboarding():view[page](c)}
+  <footer>Demo only · Refresh to reset</footer>
+  ${guest||welcome?'':`<nav aria-label="Main">${nav}</nav>`}`
+  if(top) window.scrollTo(0,0)
+  const thread=$('thread')
+  if(thread){
+    $('prompt').value=promptText
+    thread.scrollTop=chatOffset??thread.scrollHeight
+    chatOffset=null
+  }
+  tick()
+}
+function tick(){
+  if(page==='Food'&&foodDay&&foodDay!==singaporeToday()){
+    keepTyping()
+    render(false)
+    return
+  }
+  const seconds=Math.ceil((rest-Date.now())/1000)
+  if($('rest')) $('rest').textContent=seconds>0?'Rest · '+seconds+'s':rest?'Rest complete':'Rest timer'
+}
+setInterval(tick,500)
+$('app').addEventListener('change',event=>{
+  if(event.target.id!=='media-picker'||page!=='Food'||s.role!=='client')return
+  const file=event.target.files?.[0]
+  event.target.value=''
+  if(!file)return
+  try {
+    keepTyping()
+    chooseAttachment(file)
+    render(false)
+  } catch(e){msg(e.message,true)}
+})
+$('app').addEventListener('error',event=>{
+  if(staged&&event.target.dataset?.preview===staged.id){
+    keepTyping()
+    clearAttachment()
+    render(false)
+    msg('This format cannot be previewed. Try another photo or video.',true)
+  }else if(event.target.classList?.contains('local-media')){
+    // A failed local preview should not keep retrying on every visit.
+    // Keep the message and its provenance, drop only the failed URL.
+    const id=event.target.dataset.localId
+    if(mediaURLs.get(id)===event.target.src){
+      URL.revokeObjectURL(event.target.src)
+      mediaURLs.delete(id)
+    }
+    event.target.replaceWith('Preview unavailable')
+  }
+},true)
+$('app').addEventListener('keydown',event=>{
+  if(event.target.id==='prompt'&&event.key==='Enter'&&!event.shiftKey&&!event.isComposing){
+    event.preventDefault()
+    document.querySelector('button[data-act="chat"]').click()
+  }
+})
+$('app').addEventListener('click',event=>{
+  const b=event.target.closest('button[data-act]')
+  if(!b)return
+  const {act,param:id}=b.dataset
+  $('toast').hidden=true
+  try {
+    let top=true
+    if($('sessionnote'))sessionNote=val('sessionnote')
+    keepTyping()
+    captureRows()
+    const bld=buffers.get('builder')
+    switch(act){
+      case 'role':
+        send('role',{role:id});selectedDay=trainingDay=undefined;selectedTime='';page=owner()?'Clients':'Today'
+        buffers.clear()
+        clearAttachment();foodFields=foodHistory=chatOffset=null;foodDay=panel=pending=checkout=moving=promptText=sessionNote='';rest=0
+        break
+      case 'onboard':send('onboard',{goal:val('focus')});break
+      case 'select':send('select',{id});break
+      case 'nav':
+        if(id==='Sessions')selectedDay=undefined
+        if(id==='Train'){trainingDay=undefined;panel=pending=''}
+        selectedTime=''
+        if(id==='Food'){
+          if(!client().chat)send('chatOpen')
+          foodHistory=null
+        }
+        moving=checkout='';page=id;break
+      case 'history':panel='history';break
+      case 'change':panel='picker';pending='';break
+      case 'resume':panel=pending='';break
+      case 'build':case 'editProgram':openBuilder(id);break
+      case 'cancelBuild':buffers.delete('builder');panel='picker';break
+      case 'kind':bld.kind=id;top=false;break
+      case 'weekday':bld.selected=+id;top=false;break
+      case 'addDay':case 'clearDay':case 'copyDay':case 'copyNormal':{
+        const i=bld.selected, day=weekdays[i]
+        if(act==='clearDay'){
+          if(!window.confirm('Remove the '+day+' workout?'))return
+          bld.days[i]=null
+        }else{
+          if(bld.days[i]&&!window.confirm('Replace the '+day+' workout?'))return
+          if(act==='copyDay')bld.days[i]=copy(bld.days[+id])
+          else if(act==='copyNormal'){
+            const p=client().myPrograms.find(x=>x.id===id&&x.kind==='normal')
+            bld.days[i]=workingCopy(p)
+          }else bld.days[i]=workingCopy()
+        }
+        top=false;break
+      }
+      case 'create':{
+        const program=programPayload(bld)
+        if(bld.id)send('editProgram',{id:bld.id,program})
+        else send('createProgram',{program})
+        buffers.delete('builder');pending='';panel='picker'
+        msg('Saved to My programs')
+        break
+      }
+      case 'pick':pending=id;top=false;break
+      case 'startProgram':{
+        const old=client().activeProgram
+        if(old){
+          const unsaved=[...buffers.values()].some(d=>d.key?.startsWith('log-')&&
+            (d.note||signature(typedRows(d))!==d.original))
+          if(unsaved&&!window.confirm('Switch program and discard unfinished sets?'))return
+        }
+        send('startProgram',{id})
+        for(const key of buffers.keys())if(key.startsWith('log-'))buffers.delete(key)
+        rest=0;trainingDay=undefined;panel=pending=''
+        break
+      }
+      case 'week':case 'trainDay':{
+        trainingDay=act==='trainDay'?id:UA.training(s,{day:trainingDay,offset:Number(id)}).selected
+        render(false)
+        $('train-'+trainingDay)?.focus({preventScroll:true})
+        return
+      }
+      case 'timer':rest=Date.now()+Number(id)*1000;tick();return
+      case 'stop':rest=0;tick();return
+      case 'add':case 'dup':case 'remove':{
+        const rows=editor.rows
+        if(act==='remove'){
+          if(rows.length===1)throw Error('Keep at least one set.')
+          rows.splice(+id,1)
+        }else if(act==='dup')rows.splice(+id+1,0,copy(rows[+id]))
+        else rows.push(newSet())
+        render(false)
+        if(act==='add')$('lift'+(rows.length-1)).focus()
+        return
+      }
+      case 'saveSets':{
+        const sets=typedRows()
+        const pr=sets.some(x=>x.kg>UA.best(client().logs,x.name,x.side))
+        if(owner())send('assign',{plan:{title:editor.name,moves:sets}})
+        else send('log',{sets,note:editor.note,runID:client().activeProgram.runID,day:trainingDay})
+        buffers.delete(editor.key);rest=0
+        if(owner())page='Clients'
+        msg(owner()?'Program assigned':pr?'Workout saved · New personal record':'Workout saved')
+        break
+      }
+      case 'checkout':checkout=id;break
+      case 'back':checkout='';break
+      case 'pay':
+        send('pay',{id:'demo-'+(++transaction),product:checkout,success:id==='success'})
+        checkout='';msg(id==='success'?'Simulated success · Credits updated':'Simulated decline · No credit change',id!=='success')
+        break
+      case 'month':case 'day':{
+        selectedTime=''
+        selectedDay=act==='day'?id:UA.calendar(s,{now:Date.now(),day:selectedDay,offset:Number(id)}).selected
+        render(false)
+        const focus=act==='day'?$('day-'+selectedDay):document.querySelector?.('.cal-bar [data-param="'+id+'"]')
+        focus?.focus({preventScroll:true})
+        if(act==='day')$('daydetail')?.scrollIntoView({block:'center',behavior:'smooth'})
+        return
+      }
+      case 'time':{
+        selectedTime=id
+        render(false)
+        document.querySelector?.('.slot[aria-pressed="true"]')?.focus({preventScroll:true})
+        $('slot-action')?.scrollIntoView({block:'nearest'})
+        return
+      }
+      case 'book':send('book',{id,note:sessionNote});sessionNote='';top=false;msg('Session reserved · Simulation');break
+      case 'reschedule':moving=id;selectedTime='';break
+      case 'keep':{
+        const original=s.slots.find(x=>x.id===moving&&x.client===client().id)
+        if(original){selectedDay=dayOfSlot(original);selectedTime=original.date}
+        moving='';break
+      }
+      case 'move':send('move',{id:moving,to:id});moving='';top=false;msg('Booking moved · No credit change');break
+      case 'cancel':
+        if(!window.confirm('Cancel this demo session and return one credit?'))return
+        send('cancel',{id});moving=selectedTime='';top=false;msg('Booking cancelled · 1 credit returned');break
+      case 'open':{
+        const date=selectedDay+'T'+val('slottime')
+        send('open',{date})
+        selectedTime=new Date(date+'+08:00').toISOString()
+        top=false;msg('Slot opened');break
+      }
+      case 'close':send('close',{id});selectedTime='';top=false;msg('Slot removed');break
+      case 'pickMedia':$('media-picker').click();return
+      case 'removeMedia':clearAttachment();break
+      case 'chatHistory':
+        if(foodHistory)foodHistory=null
+        else{
+          chatOffset=$('thread').scrollTop
+          foodHistory={day:UA.food(s).today}
+        }
+        break
+      case 'foodWeek':{
+        if(id==='0')foodHistory={day:UA.food(s).today}
+        else{
+          const day=foodHistory.day
+          const index=UA.foodWeek(s,{day}).days.findIndex(d=>d.day===day)
+          foodHistory.day=UA.foodWeek(s,{day,offset:Number(id)}).days[index].day
+        }
+        break
+      }
+      case 'foodSummary':foodHistory.expanded=!foodHistory.expanded;break
+      case 'foodRow':case 'foodDay':foodHistory={day:id};break
+      case 'foodMeal':foodHistory.meal=Number(id);break
+      case 'foodBack':delete foodHistory.meal;break
+      case 'chatUnlink':
+        send('chatUnlink',{id})
+        if(foodFields)foodFields.id=UA.food(s).pending?.id
+        break
+      case 'chatEdit':
+        if(staged||promptText.trim()||!UA.food(s).canEdit)throw Error('Finish your draft first.')
+        send('chatEdit',{index:Number(id)});foodHistory=chatOffset=null
+        break
+      case 'chatManual':send('chatManual');break
+      case 'chatDiscard':send('chatDiscard',{id});foodFields=null;break
+      case 'chat':
+        if(staged){
+          send('chatMedia',{attachment:staged,text:promptText.trim()?promptText:undefined})
+          staged=null;promptText=''
+          break
+        }
+        if(!promptText.trim())throw Error('Write a message first.')
+        send('chat',{text:promptText});promptText=''
+        break
+      case 'chatConfirm':{
+        if(staged||promptText.trim())throw Error('Send or clear your message before confirming.')
+        const p=UA.food(s).pending
+        if(!p||p.id!==id)throw Error('Check the current proposal.')
+        const name=p.type==='target'?p.name:val('mealname')
+        send('chatConfirm',{id,name,kcal:numeric('kcal'),protein:numeric('protein')})
+        foodFields=null
+        break
+      }
+    }
+    render(top)
+  } catch(e){msg(e.message,true)}
+})
+render()
+
+})()
+</script>
+</body>
+</html>

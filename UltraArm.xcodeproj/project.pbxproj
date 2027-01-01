@@ -1,0 +1,251 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		6FE7324196C042CAA7B00008 /* UltraArmApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FE7324196C042CAA7B00001 /* UltraArmApp.swift */; };
+		6FE7324196C042CAA7B00009 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FE7324196C042CAA7B00002 /* Store.swift */; };
+		6FE7324196C042CAA7B0000A /* Views.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FE7324196C042CAA7B00003 /* Views.swift */; };
+		6FE7324196C042CAA7B0000B /* Training.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FE7324196C042CAA7B00004 /* Training.swift */; };
+		6FE7324196C042CAA7B0000C /* Coaching.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FE7324196C042CAA7B00005 /* Coaching.swift */; };
+		6FE7324196C042CAA7B0000D /* core.js in Resources */ = {isa = PBXBuildFile; fileRef = 6FE7324196C042CAA7B00006 /* core.js */; };
+		6FE7324196C042CAA7B0000E /* nutrition.js in Resources */ = {isa = PBXBuildFile; fileRef = 6FE7324196C042CAA7B00007 /* nutrition.js */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		6FE7324196C042CAA7B00001 /* UltraArmApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UltraArmApp.swift; sourceTree = "<group>"; };
+		6FE7324196C042CAA7B00002 /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
+		6FE7324196C042CAA7B00003 /* Views.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views.swift; sourceTree = "<group>"; };
+		6FE7324196C042CAA7B00004 /* Training.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Training.swift; sourceTree = "<group>"; };
+		6FE7324196C042CAA7B00005 /* Coaching.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Coaching.swift; sourceTree = "<group>"; };
+		6FE7324196C042CAA7B00006 /* core.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = core.js; sourceTree = "<group>"; };
+		6FE7324196C042CAA7B00007 /* nutrition.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = nutrition.js; sourceTree = "<group>"; };
+		6FE7324196C042CAA7B0000F /* UltraArm.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = UltraArm.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		6FE7324196C042CAA7B00014 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		6FE7324196C042CAA7B00010 = {
+			isa = PBXGroup;
+			children = (
+				6FE7324196C042CAA7B00011 /* App */,
+				6FE7324196C042CAA7B00012 /* Shared */,
+				6FE7324196C042CAA7B00013 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		6FE7324196C042CAA7B00011 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				6FE7324196C042CAA7B00001 /* UltraArmApp.swift */,
+				6FE7324196C042CAA7B00002 /* Store.swift */,
+				6FE7324196C042CAA7B00003 /* Views.swift */,
+				6FE7324196C042CAA7B00004 /* Training.swift */,
+				6FE7324196C042CAA7B00005 /* Coaching.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		6FE7324196C042CAA7B00012 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				6FE7324196C042CAA7B00006 /* core.js */,
+				6FE7324196C042CAA7B00007 /* nutrition.js */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		6FE7324196C042CAA7B00013 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				6FE7324196C042CAA7B0000F /* UltraArm.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		AC0145273B6E415999BC032A /* UltraArm */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6FE7324196C042CAA7B00019 /* Build configuration list for PBXNativeTarget "UltraArm" */;
+			buildPhases = (
+				6FE7324196C042CAA7B00017 /* Sources */,
+				6FE7324196C042CAA7B00014 /* Frameworks */,
+				6FE7324196C042CAA7B00016 /* Resources */,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = UltraArm;
+			productName = UltraArm;
+			productReference = 6FE7324196C042CAA7B0000F /* UltraArm.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		6FE7324196C042CAA7B00015 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					AC0145273B6E415999BC032A = {CreatedOnToolsVersion = 15.0; };
+				};
+			};
+			buildConfigurationList = 6FE7324196C042CAA7B00018 /* Build configuration list for PBXProject "UltraArm" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base,);
+			mainGroup = 6FE7324196C042CAA7B00010;
+			productRefGroup = 6FE7324196C042CAA7B00013 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				AC0145273B6E415999BC032A /* UltraArm */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		6FE7324196C042CAA7B00016 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6FE7324196C042CAA7B0000D /* core.js in Resources */,
+				6FE7324196C042CAA7B0000E /* nutrition.js in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		6FE7324196C042CAA7B00017 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6FE7324196C042CAA7B00008 /* UltraArmApp.swift in Sources */,
+				6FE7324196C042CAA7B00009 /* Store.swift in Sources */,
+				6FE7324196C042CAA7B0000A /* Views.swift in Sources */,
+				6FE7324196C042CAA7B0000B /* Training.swift in Sources */,
+				6FE7324196C042CAA7B0000C /* Coaching.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		6FE7324196C042CAA7B0001A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		6FE7324196C042CAA7B0001B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		6FE7324196C042CAA7B0001C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CURRENT_PROJECT_VERSION = 9;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Ultra Arm";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks",);
+				MARKETING_VERSION = 0.9.0;
+				PRODUCT_BUNDLE_IDENTIFIER = demo.ultraarm.coaching;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		6FE7324196C042CAA7B0001D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CURRENT_PROJECT_VERSION = 9;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Ultra Arm";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks",);
+				MARKETING_VERSION = 0.9.0;
+				PRODUCT_BUNDLE_IDENTIFIER = demo.ultraarm.coaching;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		6FE7324196C042CAA7B00018 /* Build configuration list for PBXProject "UltraArm" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6FE7324196C042CAA7B0001A /* Debug */,
+				6FE7324196C042CAA7B0001B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		6FE7324196C042CAA7B00019 /* Build configuration list for PBXNativeTarget "UltraArm" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6FE7324196C042CAA7B0001C /* Debug */,
+				6FE7324196C042CAA7B0001D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 6FE7324196C042CAA7B00015 /* Project object */;
+}
